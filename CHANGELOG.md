@@ -7,6 +7,7 @@ Earlier unrecorded history remains in Git; do not invent releases or dates.
 
 ### Added
 
+- Project-local `update-resume` agent skill (`.agents/skills/update-resume/SKILL.md`) covering canonical EN/ES updates, AI-discoverable role variants, unlisted profiles, ATS PDF generation, multi-tool evaluation, review, and deployment.
 - Five publicly accessible, AI-discoverable role-specific resume variants under `/cv/<slug>/` (HTML, single-column ATS PDF under `/pdfs/eric-aguayo-<slug>.pdf`, and JSON Resume v1.0.0 under `/cv/<slug>.json`) without visible links in human navigation.
 - Machine-readable AI discovery endpoints: `/llms.txt`, `/llms-full.txt`, `/resume.json`, `/es/resume.json`, `/cv/index.json`, and Schema.org `ProfilePage` + `Person` JSON-LD on resume pages.
 - Multi-tool ATS, AI-screening, human-readability, and schema evaluation harness (`scripts/eval-resumes.mjs`) with 5 target job-description fixtures and regression tests (`tests/role-resumes-ai-discovery.test.mjs`).
