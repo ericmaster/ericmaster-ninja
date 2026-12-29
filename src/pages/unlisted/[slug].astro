@@ -126,15 +126,19 @@ const metaDescription = `${basics.headline}. ${basics.location}. ${basics.email}
       <main id="resume-document" class="resume-document" role="main">
         <ResumeHeader basics={basics} profiles={profiles} />
 
-        <div class="print-col-right">
-          <ResumeSummary summary={basics.summary} locale="en" />
-          <ResumeExperience items={experience} locale="en" />
-          <ResumeSkills items={skills} locale="en" />
-          <ResumeProjects items={projects} locale="en" />
-          <ResumeEducation items={education} locale="en" />
-          <ResumeCertifications items={certifications} locale="en" />
-          <ResumeLanguages items={languages} locale="en" />
-          <ResumeLeadership items={leadership} locale="en" />
+        <ResumeSummary summary={basics.summary} locale="en" />
+        <div class="resume-columns">
+          <div class="resume-col-main">
+            <ResumeExperience items={experience} locale="en" />
+            <ResumeProjects items={projects} locale="en" />
+          </div>
+          <aside class="resume-col-side">
+            <ResumeSkills items={skills} locale="en" />
+            <ResumeEducation items={education} locale="en" />
+            <ResumeCertifications items={certifications} locale="en" />
+            <ResumeLanguages items={languages} locale="en" />
+            <ResumeLeadership items={leadership} locale="en" />
+          </aside>
         </div>
       </main>
     </div>

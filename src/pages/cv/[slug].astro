@@ -97,15 +97,19 @@ const alternateLinks = [
       <main id="resume-document" class="resume-document" role="main">
         <ResumeHeader basics={basics} profiles={profiles} />
 
-        <div class="print-col-right">
-          <ResumeSummary summary={basics.summary} locale={locale} />
-          <ResumeExperience items={experience || []} locale={locale} />
-          <ResumeSkills items={skills || []} locale={locale} />
-          <ResumeProjects items={projects || []} locale={locale} />
-          <ResumeEducation items={education || []} locale={locale} />
-          <ResumeCertifications items={certifications || []} locale={locale} />
-          <ResumeLanguages items={languages || []} locale={locale} />
-          <ResumeLeadership items={leadership || []} locale={locale} />
+        <ResumeSummary summary={basics.summary} locale={locale} />
+        <div class="resume-columns">
+          <div class="resume-col-main">
+            <ResumeExperience items={experience || []} locale={locale} />
+            <ResumeProjects items={projects || []} locale={locale} />
+          </div>
+          <aside class="resume-col-side">
+            <ResumeSkills items={skills || []} locale={locale} />
+            <ResumeEducation items={education || []} locale={locale} />
+            <ResumeCertifications items={certifications || []} locale={locale} />
+            <ResumeLanguages items={languages || []} locale={locale} />
+            <ResumeLeadership items={leadership || []} locale={locale} />
+          </aside>
         </div>
       </main>
     </div>

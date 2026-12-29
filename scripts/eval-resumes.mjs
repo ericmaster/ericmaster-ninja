@@ -106,13 +106,22 @@ for (const target of resumeTargets) {
   const hasEmail = text.includes("me@ericmaster.ninja");
   const hasGithub = /github\.com\/ericmaster/i.test(text);
   const hasLinkedin = /linkedin\.com\/in\/eric-aguayo/i.test(text);
+  const hasAuthor = /^Author:\s+Eric Aguayo$/m.test(infoOut);
+  const subjectMatch = /^Subject:\s+(.+)$/m.exec(infoOut);
+  const hasKeywords = /^Keywords:\s+.+$/m.test(infoOut);
   if (pages < 1 || pages > 2) failures.push(`[poppler] ${target.id}: pages=${pages} (must be 1-2)`);
   if (tagged !== "yes") failures.push(`[poppler] ${target.id}: Tagged=${tagged} (expected yes)`);
   if (!hasEmail || !hasGithub || !hasLinkedin) {
     failures.push(`[poppler] ${target.id}: missing explicit contact info (email=${hasEmail}, gh=${hasGithub}, li=${hasLinkedin})`);
   }
+  if (!hasAuthor || !subjectMatch || !hasKeywords) {
+    failures.push(`[poppler] ${target.id}: missing PDF Info metadata (author=${hasAuthor}, subject=${Boolean(subjectMatch)}, keywords=${hasKeywords})`);
+  }
+  if (target.kind === "unlisted" && subjectMatch && /\/llms\.txt|\/cv\//i.test(subjectMatch[1])) {
+    failures.push(`[poppler] ${target.id}: unlisted PDF Subject must not leak /llms.txt or /cv/`);
+  }
 
-  report.poppler.push({ id: target.id, pages, tagged, linearOk, hasEmail, hasGithub, hasLinkedin });
+  report.poppler.push({ id: target.id, pages, tagged, linearOk, hasEmail, hasGithub, hasLinkedin, hasMeta: hasAuthor && Boolean(subjectMatch) && hasKeywords });
 }
 
 // ── 2. Deterministic Rubric Check (JSON + extracted PDF text) ───────────────
@@ -181,10 +190,19 @@ STOP = {
 def tokenize(txt):
     return [w for w in re.findall(r"[a-z0-9][a-z0-9+#._/-]*", txt.lower()) if len(w) > 1 and w not in STOP]
 
+def norm_ws(s):
+    s = re.sub(r"<[^>]+>", "", s)
+    s = s.replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">").replace("&quot;", '"').replace("&#39;", "'")
+    s = re.sub(r"\\s+", " ", s).strip().lower()
+    # pypdf inserts a space when a hyphenated token wraps across PDF lines (e.g. "fail-\\nclosed")
+    return re.sub(r"-\\s+", "-", s)
+
 pypdf_rows = []
+embedded_results = []
 texts = {}
 for t in TARGETS:
     path = os.path.join(PDF_DIR, t["pdf"])
+    data = json.load(open(os.path.join(ROOT, t["data"]), encoding="utf-8"))
     reader = PdfReader(path)
     full = "\\n".join((p.extract_text() or "") for p in reader.pages)
     texts[t["id"]] = full
@@ -192,9 +210,42 @@ for t in TARGETS:
     printable_ratio = sum(1 for ch in full if ch.isprintable() or ch in "\\n\\r\\t") / max(len(full), 1)
     if t["lang"] == "es":
         headings = ["RESUMEN PROFESIONAL", "HABILIDADES TÉCNICAS", "EXPERIENCIA LABORAL", "EDUCACIÓN"]
+        emps = ["Nimblersoft", "Desarrollador Independiente / Contratista", "REDSpace", "Taoti", "Nimblersoft", "Devsu", "Oshyn Inc."]
     else:
         headings = ["PROFESSIONAL SUMMARY", "TECHNICAL SKILLS", "WORK EXPERIENCE", "EDUCATION"]
+        emps = ["Nimblersoft", "Independent Developer / Contractor", "REDSpace", "Taoti", "Nimblersoft", "Devsu", "Oshyn Inc."]
     missing_h = [h for h in headings if h.lower() not in full.lower()]
+
+    # Verify strict chronological employer order in pypdf stream
+    emp_pos = -1
+    stream_linear = True
+    for emp in emps:
+        idx = full.find(emp, emp_pos + 1)
+        if idx <= emp_pos:
+            stream_linear = False
+            break
+        emp_pos = idx
+
+    # Verify every experience bullet appears contiguously without sidebar interleaving
+    full_norm = norm_ws(full)
+    broken_bullets = 0
+    for job in data.get("experience", []):
+        for m in re.finditer(r"<li[^>]*>([\\s\\S]*?)</li>", job.get("summary", ""), re.I):
+            b_norm = norm_ws(m.group(1))
+            if b_norm and b_norm not in full_norm:
+                broken_bullets += 1
+
+    # Check embedded resume.json attachment
+    att_keys = list(reader.attachments.keys()) if hasattr(reader, "attachments") else []
+    has_att = "resume.json" in att_keys
+    att_bytes = reader.attachments["resume.json"][0] if has_att else None
+    embedded_results.append({
+        "id": t["id"],
+        "hasAttachment": has_att,
+        "bytes": len(att_bytes) if att_bytes else 0,
+        "raw": att_bytes.decode("utf-8") if att_bytes else None,
+    })
+
     pypdf_rows.append({
         "id": t["id"],
         "pages": len(reader.pages),
@@ -202,6 +253,8 @@ for t in TARGETS:
         "printableRatio": round(printable_ratio, 4),
         "hasEmail": "me@ericmaster.ninja" in full,
         "missingHeadings": missing_h,
+        "streamLinear": stream_linear,
+        "brokenBullets": broken_bullets,
     })
 
 # Build standard corpus IDF across all EN resumes + all JD fixtures
@@ -395,6 +448,17 @@ for hp in html_targets:
     except Exception as e:
         schema_results.append({"file": rel + " [JSON-LD]", "ok": False, "error": str(e)})
 
+for er in embedded_results:
+    if not er["hasAttachment"] or not er["raw"]:
+        schema_results.append({"file": f"pdf-attachment:{er['id']}/resume.json", "ok": False, "error": "missing resume.json attachment"})
+        continue
+    try:
+        edoc = json.loads(er["raw"])
+        jsonschema.validate(edoc, RESUME_SCHEMA)
+        schema_results.append({"file": f"pdf-attachment:{er['id']}/resume.json", "ok": True})
+    except Exception as e:
+        schema_results.append({"file": f"pdf-attachment:{er['id']}/resume.json", "ok": False, "error": str(e)})
+
 print(json.dumps({"pypdf": pypdf_rows, "jdMatrix": jd_matrix, "schema": schema_results}))
 `;
 
@@ -413,8 +477,10 @@ for (const row of pyData.pypdf) {
   if (!row.hasEmail) failures.push(`[pypdf] ${row.id}: missing email in extracted stream`);
   if (row.printableRatio < 0.99) failures.push(`[pypdf] ${row.id}: garbled text ratio=${row.printableRatio}`);
   if (row.missingHeadings.length) failures.push(`[pypdf] ${row.id}: missing headings ${row.missingHeadings.join(", ")}`);
-  if (row.words < 500 || row.words > 1400) {
-    failures.push(`[pypdf] ${row.id}: word count=${row.words} outside healthy 2-page range (500-1400)`);
+  if (!row.streamLinear) failures.push(`[pypdf] ${row.id}: employer order broken in pypdf stream`);
+  if (row.brokenBullets > 0) failures.push(`[pypdf] ${row.id}: ${row.brokenBullets} bullet(s) not contiguous in pypdf stream`);
+  if (row.words < 500 || row.words > 1450) {
+    failures.push(`[pypdf] ${row.id}: word count=${row.words} outside healthy 2-page range (500-1450)`);
   }
 }
 
@@ -438,14 +504,14 @@ for (const s of pyData.schema) {
 }
 
 // ── Pretty Print Report ─────────────────────────────────────────────────────
-console.log("=== 1. Poppler PDF Integrity ===");
+console.log("=== 1. Poppler PDF Integrity & Metadata ===");
 for (const r of report.poppler) {
-  console.log(`  ${r.id.padEnd(44)} pages=${r.pages} tagged=${r.tagged} linear=${r.linearOk} contact=${r.hasEmail && r.hasGithub && r.hasLinkedin}`);
+  console.log(`  ${r.id.padEnd(44)} pages=${r.pages} tagged=${r.tagged} linear=${r.linearOk} meta=${r.hasMeta} contact=${r.hasEmail && r.hasGithub && r.hasLinkedin}`);
 }
 
-console.log("\n=== 2. Independent pypdf Extraction ===");
+console.log("\n=== 2. Independent pypdf Stream Integrity ===");
 for (const r of report.pypdf) {
-  console.log(`  ${r.id.padEnd(44)} words=${r.words} printable=${r.printableRatio} missingHeadings=${r.missingHeadings.length}`);
+  console.log(`  ${r.id.padEnd(44)} words=${r.words} linear=${r.streamLinear} brokenBullets=${r.brokenBullets} printable=${r.printableRatio}`);
 }
 
 console.log("\n=== 3. ATS & Human-Skim Rubric ===");

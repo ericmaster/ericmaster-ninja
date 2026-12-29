@@ -108,6 +108,13 @@ html.dark .resume-nav-link.active {
   }
 }
 
+/* ── WEB COLUMN WRAPPER (transparent on screen) ─ */
+.resume-columns,
+.resume-col-main,
+.resume-col-side {
+  display: block;
+}
+
 /* ── PRINT 2-COL STRUCTURE (hidden on web) ──── */
 .print-two-col {
   display: contents;
@@ -619,7 +626,7 @@ html.dark .lang-name {
 }
 
 /* ==============================================
-   PRINT STYLES — Strict single-column ATS layout
+   PRINT STYLES — Parser-safe asymmetric 2-column layout
    ============================================== */
 @media print {
 
@@ -627,14 +634,14 @@ html.dark .lang-name {
   html,
   body {
     background: white !important;
-    color: black !important;
-    font-size: 9pt;
+    color: #0f172a !important;
+    font-size: 8.3pt;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
 
   @page {
-    margin: 0.4in 0.45in;
+    margin: 0.36in 0.42in;
     size: letter;
   }
 
@@ -653,36 +660,65 @@ html.dark .lang-name {
     display: none !important;
   }
 
-  /* Show clean header and web-only sections inline in single column */
+  /* Show clean full-width header */
   .resume-header,
   .resume-header.no-print {
     display: block !important;
-    margin-bottom: 0.75rem !important;
-    padding-bottom: 0.5rem !important;
+    margin-bottom: 7pt !important;
+    padding-bottom: 5pt !important;
     border-bottom: 1.5pt solid #1d4ed8 !important;
-    text-align: center !important;
+    text-align: left !important;
   }
 
   .resume-header-inner {
     display: block !important;
-    text-align: center !important;
+    text-align: left !important;
   }
 
   .resume-contact {
-    justify-content: center !important;
-    gap: 0.15rem 0.75rem !important;
-    font-size: 7.5pt !important;
-    margin-top: 0.25rem !important;
+    justify-content: flex-start !important;
+    gap: 2pt 10pt !important;
+    font-size: 7.6pt !important;
+    margin-top: 3pt !important;
   }
 
   .web-only {
     display: block !important;
   }
 
-  /* Prevent awkward page break splits */
-  .resume-item {
+  /* Asymmetric 2-column grid with empty gutter & DOM reading order */
+  .resume-columns {
+    display: grid !important;
+    grid-template-columns: 65% 31% !important;
+    column-gap: 4% !important;
+    align-items: start !important;
+  }
+
+  .resume-col-main {
+    grid-column: 1 !important;
+    min-width: 0 !important;
+  }
+
+  .resume-col-side {
+    grid-column: 2 !important;
+    min-width: 0 !important;
+  }
+
+  .resume-col-side .resume-section:not(:first-child) {
     break-inside: avoid !important;
     page-break-inside: avoid !important;
+  }
+
+  /* Prevent awkward splits on individual items & orphaned headings */
+  .resume-item,
+  .skill-item {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .section-title {
+    break-after: avoid !important;
+    page-break-after: avoid !important;
   }
 
   /* ── Layout resets ── */

@@ -87,10 +87,21 @@ include these role-family keyword pairs somewhere in skill names or keywords:
 v1 headline and omit forbidden transition phrasing. `public/pdfs/resume-es.pdf`
 must state the Spanish v1 headline and omit forbidden transition phrasing.
 
-All generated PDFs (`scripts/gen-pdfs.js`) use a strict single-column,
-top-to-bottom ATS-safe HTML template rendered via Headless Chrome with Tagged
-PDF output, explicit plain-text URLs in contact metadata, and a maximum of 2
-pages per PDF.
+All generated PDFs (`scripts/gen-pdfs.js`) use a parser-safe **asymmetric
+2-column** HTML template rendered via Headless Chrome as a **Tagged PDF 1.7**
+document (`<= 2` pages): full-width Header and Summary band, followed by a
+65%/31% CSS Grid with a wide empty whitespace gutter (no vertical divider or
+shaded sidebar) and strict logical DOM order (`<main>` Work Experience +
+Selected Projects first, `<aside>` Technical Skills + Education + Certifications
++ Languages + Community second).
+
+Each PDF also embeds the validated **JSON Resume v1.0.0** payload (produced by
+the shared `toJsonResume()` converter in `src/lib/resumeSchema.ts`) as a
+standard PDF attachment named `resume.json`, plus populated PDF Info metadata
+(`/Title`, `/Author`, `/Subject`, `/Keywords`). Public canonical and `/cv/` PDFs
+reference their JSON Resume URL and `/llms.txt` in `/Subject`; private
+`/unlisted/` PDFs omit those public paths. No hidden white text or
+prompt-injection strings are permitted in any PDF.
 
 The hand-authored file `public/Eric Aguayo Resume.pdf` is retired and must not be
 present under `public/`. Under `public/`, only `public/pdfs/resume.pdf` and
@@ -120,8 +131,8 @@ present under `public/`. Under `public/`, only `public/pdfs/resume.pdf` and
 
 ## Traceability
 
-The résumé PDF tests require Poppler's `pdftotext` and `pdfinfo` on `PATH`
-(Debian/Ubuntu: `sudo apt-get update && sudo apt-get install -y poppler-utils`).
+The résumé PDF tests require Poppler's `pdftotext`, `pdfinfo`, and `pdfdetach`
+on `PATH` (Debian/Ubuntu: `sudo apt-get update && sudo apt-get install -y poppler-utils`).
 `.github/workflows/ci.yml` installs `poppler-utils` explicitly before `npm test`.
 
 - Tests: `tests/resume-data.test.mjs`, `tests/role-resumes-ai-discovery.test.mjs`

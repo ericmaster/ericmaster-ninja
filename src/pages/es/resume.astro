@@ -54,15 +54,19 @@ const alternateLinks = [
       <main id="resume-document" class="resume-document" role="main">
         <ResumeHeader basics={basics} profiles={profiles} />
 
-        <div class="print-col-right">
-          <ResumeSummary summary={basics.summary} locale="es" />
-          <ResumeExperience items={experience} locale="es" />
-          <ResumeSkills items={skills} locale="es" />
-          <ResumeProjects items={projects} locale="es" />
-          <ResumeEducation items={education} locale="es" />
-          <ResumeCertifications items={certifications} locale="es" />
-          <ResumeLanguages items={languages} locale="es" />
-          <ResumeLeadership items={leadership} locale="es" />
+        <ResumeSummary summary={basics.summary} locale="es" />
+        <div class="resume-columns">
+          <div class="resume-col-main">
+            <ResumeExperience items={experience} locale="es" />
+            <ResumeProjects items={projects} locale="es" />
+          </div>
+          <aside class="resume-col-side">
+            <ResumeSkills items={skills} locale="es" />
+            <ResumeEducation items={education} locale="es" />
+            <ResumeCertifications items={certifications} locale="es" />
+            <ResumeLanguages items={languages} locale="es" />
+            <ResumeLeadership items={leadership} locale="es" />
+          </aside>
         </div>
       </main>
     </div>

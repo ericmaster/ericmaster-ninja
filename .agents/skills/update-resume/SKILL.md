@@ -85,8 +85,13 @@ npm run pdfs && npm run build && npm test && node scripts/eval-resumes.mjs
 ```
 
 **Done when:**
-- Every generated PDF in `public/pdfs/` is `<= 2` pages, `Tagged: yes`, and
-  extracts in linear single-column order with plain-text contact URLs.
+- Every generated PDF in `public/pdfs/` is `<= 2` pages, `Tagged: yes` (PDF
+  1.7), uses the parser-safe asymmetric 2-column layout (full-width Header +
+  Summary, 65%/31% DOM-ordered `<main>` + `<aside>` with empty gutter), embeds
+  a valid `resume.json` attachment (inspectable via `pdfdetach -list`), and
+  populates `/Title`, `/Author`, `/Subject`, and `/Keywords` without leaking
+  `/llms.txt` or `/cv/` in `/unlisted/` PDFs. Visually inspect rendered PNGs via
+  `pdftoppm` after layout changes.
 - `astro build` and `scripts/check-csp-hashes.mjs` pass (all inline executable
   scripts hashed; all JSON-LD blocks valid).
 - `npm test` reports `0` failures and `0` skipped PDF checks.

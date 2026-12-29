@@ -1,8 +1,9 @@
 // Spec: docs/specs/resume-positioning.md
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { spawnSync } from "node:child_process";
+import { tmpdir } from "node:os";
 import { stripTypeScriptTypes } from "node:module";
 import { dirname, join, basename } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -43,7 +44,7 @@ async function loadSchemaModule() {
 }
 
 describe("role-specific resumes and AI discoverability", () => {
-  it("defines 5 role variants with clean filenames, valid data, and <=2-page single-column PDFs", () => {
+  it("defines 5 role variants with clean filenames, valid data, and <=2-page asymmetric 2-column PDFs", () => {
     assert.equal(roleRegistry.length, 5);
     const seenSlugs = new Set();
 
@@ -70,6 +71,27 @@ describe("role-specific resumes and AI discoverability", () => {
       const pages = Number((/^Pages:\s+(\d+)/m.exec(info.stdout) || [])[1] || 0);
       assert.ok(pages >= 1 && pages <= 2, `${item.slug} PDF must be <=2 pages (got ${pages})`);
       assert.match(info.stdout, /^Tagged:\s+yes/m);
+      assert.match(info.stdout, /^Author:\s+Eric Aguayo$/m);
+      assert.match(info.stdout, new RegExp(`^Subject:.*${item.jsonResumeUrl.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`, "m"));
+      assert.match(info.stdout, /^Keywords:\s+.+/m);
+
+      // Verify CI-safe embedded resume.json via poppler pdfdetach
+      const listRes = spawnSync("pdfdetach", ["-list", pdfPath], { encoding: "utf8" });
+      assert.equal(listRes.status, 0);
+      assert.match(listRes.stdout, /1:\s*resume\.json/);
+      const tmp = mkdtempSync(join(tmpdir(), "pdfdetach-test-"));
+      try {
+        const outJson = join(tmp, "resume.json");
+        const saveRes = spawnSync("pdfdetach", ["-save", "1", "-o", outJson, pdfPath], { encoding: "utf8" });
+        assert.equal(saveRes.status, 0);
+        const embedded = JSON.parse(readFileSync(outJson, "utf8"));
+        assert.match(embedded.$schema, /jsonresume\/resume-schema\/v1\.0\.0/);
+        assert.equal(embedded.basics.name, "Eric Aguayo");
+        assert.equal(embedded.basics.label, item.targetRole);
+        assert.equal(embedded.work.length, 7);
+      } finally {
+        rmSync(tmp, { recursive: true, force: true });
+      }
 
       const textRes = spawnSync("pdftotext", ["-layout", pdfPath, "-"], { encoding: "utf8" });
       assert.equal(textRes.status, 0);
@@ -172,6 +194,44 @@ describe("role-specific resumes and AI discoverability", () => {
     });
     assert.equal(ld.mainEntity.alumniOf.length, 1);
     assert.ok(ld.mainEntity.knowsAbout.some((k) => /AI Governance|Agentic/i.test(k)));
+  });
+
+  it("embeds resume.json and clean metadata in canonical EN/ES and unlisted PDFs without leaking unlisted paths", () => {
+    const checks = [
+      { file: "public/pdfs/resume.pdf", isPublic: true, jsonUrl: "https://ericmaster.ninja/resume.json" },
+      { file: "public/pdfs/resume-es.pdf", isPublic: true, jsonUrl: "https://ericmaster.ninja/es/resume.json" },
+      { file: "public/pdfs/eric-aguayo-senior-consultant-software-engineer.pdf", isPublic: false },
+    ];
+    for (const c of checks) {
+      const pdfPath = join(root, c.file);
+      const info = spawnSync("pdfinfo", [pdfPath], { encoding: "utf8" });
+      assert.equal(info.status, 0);
+      const pages = Number((/^Pages:\s+(\d+)/m.exec(info.stdout) || [])[1] || 0);
+      assert.ok(pages >= 1 && pages <= 2, `${c.file} PDF must be <=2 pages (got ${pages})`);
+      assert.match(info.stdout, /^Tagged:\s+yes/m);
+      assert.match(info.stdout, /^Author:\s+Eric Aguayo$/m);
+      assert.match(info.stdout, /^Keywords:\s+.+/m);
+      if (c.isPublic) {
+        assert.ok(info.stdout.includes(c.jsonUrl), `${c.file} Subject must include ${c.jsonUrl}`);
+      } else {
+        assert.doesNotMatch(info.stdout, /\/llms\.txt|\/cv\//i, `${c.file} Subject must not leak /llms.txt or /cv/`);
+      }
+
+      const listRes = spawnSync("pdfdetach", ["-list", pdfPath], { encoding: "utf8" });
+      assert.equal(listRes.status, 0);
+      assert.match(listRes.stdout, /1:\s*resume\.json/);
+      const tmp = mkdtempSync(join(tmpdir(), "pdfdetach-canon-"));
+      try {
+        const outJson = join(tmp, "resume.json");
+        const saveRes = spawnSync("pdfdetach", ["-save", "1", "-o", outJson, pdfPath], { encoding: "utf8" });
+        assert.equal(saveRes.status, 0);
+        const embedded = JSON.parse(readFileSync(outJson, "utf8"));
+        assert.equal(embedded.basics.name, "Eric Aguayo");
+        assert.equal(embedded.work.length, 7);
+      } finally {
+        rmSync(tmp, { recursive: true, force: true });
+      }
+    }
   });
 
   it("keeps /cv/* completely hidden from human navigation and canonical resume UI", () => {
