@@ -1,0 +1,122 @@
+[
+  {
+    "slug": "forward-deployed-ai-engineer",
+    "targetRole": "Forward Deployed AI Engineer",
+    "focus": "Client discovery, rapid prototype-to-production AI delivery, production RAG, agentic SDLC workflows, and edge/cloud deployment.",
+    "route": "/cv/forward-deployed-ai-engineer/",
+    "jsonResumeUrl": "/cv/forward-deployed-ai-engineer.json",
+    "pdfPath": "/pdfs/eric-aguayo-forward-deployed-ai-engineer.pdf",
+    "downloadFilename": "Eric_Aguayo_Forward_Deployed_AI_Engineer.pdf",
+    "dataPath": "src/data/roles/forward-deployed-ai-engineer.json",
+    "lang": "en",
+    "targetDomains": [
+      "Applied AI",
+      "Agentic Software Engineering",
+      "RAG Systems",
+      "Client Implementation",
+      "Serverless Edge AI"
+    ],
+    "keyStrengths": [
+      "End-to-end client discovery to production AI deployment",
+      "Production RAG tuning, ground-truth retrieval benchmarks, and hallucination auditing",
+      "Multi-agent and MCP workflows on Cloudflare Serverless and AWS",
+      "Full-stack integration with deterministic guardrails and human-in-the-loop controls"
+    ]
+  },
+  {
+    "slug": "full-stack-engineer",
+    "targetRole": "Senior Full-Stack Software Engineer",
+    "focus": "TypeScript, Node.js, React, Next.js, Svelte/SvelteKit, PHP/Drupal 11, PostgreSQL, APIs, Playwright E2E, and high-traffic platforms.",
+    "route": "/cv/full-stack-engineer/",
+    "jsonResumeUrl": "/cv/full-stack-engineer.json",
+    "pdfPath": "/pdfs/eric-aguayo-full-stack-engineer.pdf",
+    "downloadFilename": "Eric_Aguayo_Full_Stack_Engineer.pdf",
+    "dataPath": "src/data/roles/full-stack-engineer.json",
+    "lang": "en",
+    "targetDomains": [
+      "Full-Stack Engineering",
+      "Web Platforms",
+      "API Architecture",
+      "Multi-Tenant SaaS",
+      "High-Traffic Media"
+    ],
+    "keyStrengths": [
+      "15+ years delivering full-stack platforms for 50M+ MAU media and 1M+ user utility sites",
+      "TypeScript, React, Next.js, Svelte 5, Astro, Hono, Node.js, and PHP 8/Drupal 11",
+      "PostgreSQL schema design, JSONB, pgvector, REST/GraphQL APIs, and Playwright E2E",
+      "AI-accelerated SDLC and strict code-review practices"
+    ]
+  },
+  {
+    "slug": "devops-platform-engineer",
+    "targetRole": "Senior DevOps & Cloud Platform Engineer",
+    "focus": "AWS, Cloudflare Workers & Zero Trust, Docker, Kubernetes, Terraform, CI/CD, GitOps, Proxmox LXC ops, and secrets management.",
+    "route": "/cv/devops-platform-engineer/",
+    "jsonResumeUrl": "/cv/devops-platform-engineer.json",
+    "pdfPath": "/pdfs/eric-aguayo-devops-platform-engineer.pdf",
+    "downloadFilename": "Eric_Aguayo_DevOps_Platform_Engineer.pdf",
+    "dataPath": "src/data/roles/devops-platform-engineer.json",
+    "lang": "en",
+    "targetDomains": [
+      "DevOps & SRE",
+      "Cloud Platform Engineering",
+      "Zero Trust Infrastructure",
+      "CI/CD & GitOps",
+      "Infrastructure as Code"
+    ],
+    "keyStrengths": [
+      "Cloudflare Workers, Tunnels, Access, and Zero Trust architecture across production workloads",
+      "AWS (Lambda, EC2, VPC, RDS, DynamoDB, S3, Bedrock) and container/IaC tooling (Docker, Kubernetes, Terraform, Ansible)",
+      "GitHub Actions, GitLab CI, ArgoCD/Flux, Docker Compose, and Nginx hardening/failover",
+      "Proxmox VE/LXC fleet automation, Infisical secrets injection, and fail-closed security"
+    ]
+  },
+  {
+    "slug": "ai-adoption-governance-architect",
+    "targetRole": "AI Adoption, Governance & Agentic Systems Architect",
+    "focus": "Enterprise AI adoption, agentic SDLC standardization, PII masking, hallucination auditing, deterministic guardrails, and compliance.",
+    "route": "/cv/ai-adoption-governance-architect/",
+    "jsonResumeUrl": "/cv/ai-adoption-governance-architect.json",
+    "pdfPath": "/pdfs/eric-aguayo-ai-adoption-governance-architect.pdf",
+    "downloadFilename": "Eric_Aguayo_AI_Adoption_Governance_Architect.pdf",
+    "dataPath": "src/data/roles/ai-adoption-governance-architect.json",
+    "lang": "en",
+    "targetDomains": [
+      "AI Governance & Safety",
+      "Enterprise AI Adoption",
+      "Agentic SDLC",
+      "Data Privacy & Compliance",
+      "Technical Advisory"
+    ],
+    "keyStrengths": [
+      "Portable multi-harness agentic SDLC governance (agent-fabric, skills-manager, artifacts-manager)",
+      "Bilingual PII masking (Presidio/spaCy), zero-shot classification, and O(N) secret redaction",
+      "LLM hallucination auditing, adversarial reviews, and deterministic guardrails",
+      "Regulatory-aware delivery (LOPDP, Ecuador MSP AM 00044-2025) and workshops (FLISOL 2026)"
+    ]
+  },
+  {
+    "slug": "solutions-migration-engineer",
+    "targetRole": "Senior Solutions Implementation & Platform Migration Engineer",
+    "focus": "Enterprise CMS & Drupal 11 migrations, decoupled architectures, SSO/payment/API integrations, and institutional stakeholder delivery.",
+    "route": "/cv/solutions-migration-engineer/",
+    "jsonResumeUrl": "/cv/solutions-migration-engineer.json",
+    "pdfPath": "/pdfs/eric-aguayo-solutions-migration-engineer.pdf",
+    "downloadFilename": "Eric_Aguayo_Solutions_Migration_Engineer.pdf",
+    "dataPath": "src/data/roles/solutions-migration-engineer.json",
+    "lang": "en",
+    "targetDomains": [
+      "Solutions Engineering",
+      "Platform Migrations",
+      "Enterprise CMS / Drupal 11",
+      "Systems Integration",
+      "Technical Consulting"
+    ],
+    "keyStrengths": [
+      "15+ years leading Drupal 7/8/9/10/11 and legacy-to-decoupled migrations",
+      "Institutional delivery for government, banking/cooperatives, higher ed, and global media",
+      "Complex integrations: SSO/OIDC, LoginRadius, Apache Solr, WhatsApp API, PayPhone, Google Meet",
+      "Structured data (Schema.org/JSON-LD), multilingual workflows (10+ languages), and client discovery"
+    ]
+  }
+]

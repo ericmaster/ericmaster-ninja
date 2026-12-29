@@ -7,10 +7,16 @@ Earlier unrecorded history remains in Git; do not invent releases or dates.
 
 ### Added
 
+- Five publicly accessible, AI-discoverable role-specific resume variants under `/cv/<slug>/` (HTML, single-column ATS PDF under `/pdfs/eric-aguayo-<slug>.pdf`, and JSON Resume v1.0.0 under `/cv/<slug>.json`) without visible links in human navigation.
+- Machine-readable AI discovery endpoints: `/llms.txt`, `/llms-full.txt`, `/resume.json`, `/es/resume.json`, `/cv/index.json`, and Schema.org `ProfilePage` + `Person` JSON-LD on resume pages.
+- Multi-tool ATS, AI-screening, human-readability, and schema evaluation harness (`scripts/eval-resumes.mjs`) with 5 target job-description fixtures and regression tests (`tests/role-resumes-ai-discovery.test.mjs`).
 - Bilingual Nimblerbot chat with privacy disclosure and native direct contact; noncanonical hosts remain contact-only.
 
 ### Changed
 
+- Refresh canonical EN/ES resumes (`src/data/resume.json`, `src/data/resume.es.json`, `src/pages/content/resume.md`) with verified 2025–2026 projects (`agent-fabric`, `skills-manager`, `artifacts-manager`, `pii-masking`, `gliner-decide-api`, MIT `gobec_platform`, Cooperativa San Cristóbal, NimblerCRM, Teleconsulta, Nimblerbot V2, Job Posts, Yachak, SERCOP Monitor), completed M.S. in AI (`Jan 2026`), and 9 consolidated ATS-scannable skill groups while removing outdated buzzwords, oversold single-use tools, and temporal anachronisms.
+- Rebuild `scripts/gen-pdfs.js` and `src/styles/resume.css` `@media print` to emit strict single-column, Tagged PDF, plain-text-URL resumes capped at 2 pages, with Spanish resume component localization and single-`<h1>` semantics.
+- Harden `scripts/check-csp-hashes.mjs` with a state-aware HTML5 tag/comment/attribute tokenizer exempting only strict, valid `<script type="application/ld+json">` data blocks while rejecting malformed JSON-LD, script-breakout sequences, and unhashed executable scripts.
 - Reconstruct the approved mobile homepage/navigation/card refresh from its saved preview.
 - Preserve four publicly deployed English articles missing from main through provenance-backed reconstruction and output-fidelity checks.
 

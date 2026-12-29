@@ -1,0 +1,14 @@
+Role: Forward Deployed AI Engineer
+
+We are hiring a Forward Deployed AI Engineer to embed directly with enterprise customers and ship production AI systems from ambiguous requirements to live deployment.
+
+Core Responsibilities:
+- Partner directly with customer stakeholders through discovery, scoping, and rapid prototyping to production deployment.
+- Build and tune production RAG architectures, chunking strategies, and ground-truth retrieval evaluation benchmarks.
+- Design and deploy multi-agent workflows, MCP integrations, tool calling, deterministic guardrails, and human-in-the-loop controls.
+- Audit LLM hallucinations and implement privacy controls such as PII masking and fail-closed authentication.
+- Ship full-stack AI applications and APIs on serverless cloud platforms (Cloudflare Workers, AWS Lambda, Durable Objects, Vectorize).
+- Automate delivery using agentic SDLC tooling and CI/CD pipelines.
+
+Required Skills:
+TypeScript, Python, RAG, evaluation benchmarks, hallucination auditing, MCP, multi-agent orchestration, Vercel AI SDK, Cloudflare Workers, Durable Objects, Vectorize, AWS Lambda, APIs, PostgreSQL, PII masking, guardrails, human-in-the-loop, client discovery, rapid prototyping.

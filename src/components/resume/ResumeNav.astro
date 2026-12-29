@@ -1,30 +1,45 @@
 ---
-/**
- * ResumeNav — Sticky sidebar navigation for resume sections.
- * Uses Alpine.js IntersectionObserver to highlight the active section.
- * Hidden on print and below lg breakpoint.
- */
-
 interface Section {
   id: string;
   label: string;
 }
 
-const sections: Section[] = [
-  { id: "summary-heading", label: "Summary" },
-  { id: "experience-heading", label: "Experience" },
-  { id: "skills-heading", label: "Skills" },
-  { id: "projects-heading", label: "Projects" },
-  { id: "education-heading", label: "Education" },
-  { id: "certifications-heading", label: "Certifications" },
-  { id: "languages-heading", label: "Languages" },
-  { id: "leadership-heading", label: "Leadership" },
-];
+interface Props {
+  locale?: "en" | "es";
+}
+
+const { locale = "en" } = Astro.props;
+
+const sections: Section[] =
+  locale === "es"
+    ? [
+        { id: "summary-heading", label: "Resumen" },
+        { id: "experience-heading", label: "Experiencia" },
+        { id: "skills-heading", label: "Habilidades" },
+        { id: "projects-heading", label: "Proyectos" },
+        { id: "education-heading", label: "Educación" },
+        { id: "certifications-heading", label: "Certificaciones" },
+        { id: "languages-heading", label: "Idiomas" },
+        { id: "leadership-heading", label: "Comunidad" },
+      ]
+    : [
+        { id: "summary-heading", label: "Summary" },
+        { id: "experience-heading", label: "Experience" },
+        { id: "skills-heading", label: "Skills" },
+        { id: "projects-heading", label: "Projects" },
+        { id: "education-heading", label: "Education" },
+        { id: "certifications-heading", label: "Certifications" },
+        { id: "languages-heading", label: "Languages" },
+        { id: "leadership-heading", label: "Leadership" },
+      ];
+
+const ariaLabel =
+  locale === "es" ? "Navegación de secciones del currículum" : "Resume section navigation";
 ---
 
 <nav
   class="resume-nav no-print"
-  aria-label="Resume section navigation"
+  aria-label={ariaLabel}
   x-data="resumeNav"
 >
   <ul class="resume-nav-list">

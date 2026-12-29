@@ -1,0 +1,113 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import roleRegistry from "../../data/role-resumes.json";
+import { toPersonProfileJsonLd, type ResumeData } from "../../lib/resumeSchema";
+import { SITE_URL } from "../../lib/siteConfig";
+import {
+  ResumeHeader,
+  ResumeNav,
+  ResumeSummary,
+  ResumeExperience,
+  ResumeEducation,
+  ResumeSkills,
+  ResumeLanguages,
+  ResumeCertifications,
+  ResumeProjects,
+  ResumeLeadership,
+} from "../../components/resume";
+import "../../styles/resume.css";
+import fs from "node:fs";
+import path from "node:path";
+
+export async function getStaticPaths() {
+  const rootDir = process.cwd();
+  return roleRegistry.map((item) => {
+    const filePath = path.join(rootDir, item.dataPath);
+    const data = JSON.parse(fs.readFileSync(filePath, "utf8")) as ResumeData;
+    return {
+      params: { slug: item.slug },
+      props: { meta: item, resumeData: data },
+    };
+  });
+}
+
+interface Props {
+  meta: {
+    slug: string;
+    targetRole: string;
+    focus: string;
+    route: string;
+    jsonResumeUrl: string;
+    pdfPath: string;
+    downloadFilename: string;
+    lang?: string;
+  };
+  resumeData: ResumeData;
+}
+
+const { meta, resumeData } = Astro.props;
+const { basics, profiles, experience, education, skills, languages, certifications, projects, leadership } = resumeData;
+const locale: "en" | "es" = meta.lang === "es" ? "es" : "en";
+const pageTitle = `${basics.name} – ${meta.targetRole}`;
+const metaDescription = `${meta.targetRole}. ${meta.focus}`;
+const jsonLd = toPersonProfileJsonLd(resumeData, {
+  pageUrl: `${SITE_URL}${meta.route}`,
+  jsonResumeUrl: `${SITE_URL}${meta.jsonResumeUrl}`,
+  pdfUrl: `${SITE_URL}${meta.pdfPath}`,
+  directoryUrl: `${SITE_URL}/cv/index.json`,
+  lang: locale,
+});
+const alternateLinks = [
+  { type: "application/json", href: `${SITE_URL}${meta.jsonResumeUrl}`, title: `JSON Resume – ${meta.targetRole}` },
+  { type: "application/pdf", href: `${SITE_URL}${meta.pdfPath}`, title: `PDF Resume – ${meta.targetRole}` },
+];
+---
+
+<BaseLayout
+  pageTitle={pageTitle}
+  description={metaDescription}
+  showPageTitle={false}
+  locale={locale}
+  robots="index, follow"
+  jsonLd={jsonLd}
+  alternateLinks={alternateLinks}
+>
+  <p class="print-url hidden print:block text-xs text-gray-400 text-right pr-4 pt-2">
+    {basics.website}
+  </p>
+
+  <div class="resume-layout">
+    <ResumeNav locale={locale} />
+
+    <div class="resume-main-content">
+      <p class="page-title no-print" aria-hidden="true">{meta.targetRole}</p>
+
+      <div class="resume-actions no-print">
+        <a
+          href={meta.pdfPath}
+          download={meta.downloadFilename}
+          class="btn-download"
+          aria-label={`Download ${meta.targetRole} resume as PDF`}
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download PDF
+        </a>
+      </div>
+
+      <main id="resume-document" class="resume-document" role="main">
+        <ResumeHeader basics={basics} profiles={profiles} />
+
+        <div class="print-col-right">
+          <ResumeSummary summary={basics.summary} locale={locale} />
+          <ResumeExperience items={experience || []} locale={locale} />
+          <ResumeSkills items={skills || []} locale={locale} />
+          <ResumeProjects items={projects || []} locale={locale} />
+          <ResumeEducation items={education || []} locale={locale} />
+          <ResumeCertifications items={certifications || []} locale={locale} />
+          <ResumeLanguages items={languages || []} locale={locale} />
+          <ResumeLeadership items={leadership || []} locale={locale} />
+        </div>
+      </main>
+    </div>
+  </div>
+</BaseLayout>

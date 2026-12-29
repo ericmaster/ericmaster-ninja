@@ -1,0 +1,13 @@
+Role: AI Adoption, Governance & Agentic Systems Architect
+
+We are hiring an AI Adoption, Governance & Agentic Systems Architect to guide enterprise teams from ad-hoc AI usage to safe, compliant, auditable agentic engineering workflows.
+
+Core Responsibilities:
+- Standardize enterprise AI adoption and agentic SDLC workflows across multi-harness coding tools with spec-driven development and manifest ownership.
+- Establish AI governance frameworks covering LLM hallucination auditing, deterministic guardrails, adversarial cross-model review, and human-in-the-loop oversight.
+- Design privacy-preserving architectures with bilingual PII masking (Presidio/spaCy), zero-shot classification, O(N) secret/trace redaction, and fail-closed authentication.
+- Ensure regulatory alignment with data protection laws (LOPDP) and sector-specific consent governance (healthcare AM 00044-2025).
+- Lead executive advisory, workshops, technical training, and practical AI handbooks for cross-functional stakeholders.
+
+Required Skills:
+AI governance, AI adoption, agentic SDLC, PII masking, Presidio, spaCy, hallucination auditing, deterministic guardrails, adversarial review, human-in-the-loop, LOPDP, consent governance, secret redaction, fail-closed, Zero Trust, MCP, RAG, evaluation benchmarks, workshops, spec-driven, GLiNER.

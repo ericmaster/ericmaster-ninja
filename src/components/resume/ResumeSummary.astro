@@ -1,18 +1,19 @@
 ---
 import { marked } from 'marked';
+import { sanitizeSummaryHtml } from '../../lib/resumeSchema';
 
 interface Props {
   summary?: string;
+  locale?: 'en' | 'es';
 }
 
-const { summary } = Astro.props;
-
-// Parse the markdown string into HTML
-const parsedSummary = summary ? marked.parse(summary) : '';
+const { summary, locale = 'en' } = Astro.props;
+const heading = locale === 'es' ? 'Resumen Profesional' : 'Professional Summary';
+const parsedSummary = summary ? sanitizeSummaryHtml(String(marked.parse(summary))) : '';
 ---
 {summary && (
   <section class="resume-section" aria-labelledby="summary-heading">
-    <h2 id="summary-heading" class="section-title">Professional Summary</h2>
+    <h2 id="summary-heading" class="section-title">{heading}</h2>
     <div class="section-content prose" set:html={parsedSummary} />
   </section>
 )}

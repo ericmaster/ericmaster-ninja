@@ -1,0 +1,13 @@
+Role: Senior Solutions Implementation & Platform Migration Engineer
+
+We need a Senior Solutions Implementation & Platform Migration Engineer to lead complex enterprise CMS migrations, decoupled re-architectures, and multi-system integrations for institutional clients.
+
+Core Responsibilities:
+- Lead end-to-end client discovery, technical roadmaps, solution design, and implementation for government, financial, higher education, healthcare, and media clients.
+- Execute complex Drupal 7/8/9/10/11 migrations, content modeling, and legacy-to-decoupled platform transformations.
+- Integrate enterprise systems: SSO/OIDC (LoginRadius), payment gateways (PayPhone), Apache Solr multilingual search, WhatsApp Cloud API, Google Meet/Calendar, and analytics libraries.
+- Implement structured data (Schema.org, JSON-LD, llms.txt) and multilingual workflows (10+ languages).
+- Deliver resilient PostgreSQL/MySQL platforms on AWS, Cloudflare, Acquia/Pantheon, and Docker/DDEV with automated testing.
+
+Required Skills:
+solution design, implementation, integrations, Drupal 11, Drupal migration, decoupled, content modeling, multilingual, multisite, Acquia, Pantheon, SSO, OIDC, LoginRadius, Apache Solr, PayPhone, WhatsApp Cloud API, Google Meet, Schema.org, JSON-LD, client discovery, technical roadmaps, PostgreSQL, DDEV.

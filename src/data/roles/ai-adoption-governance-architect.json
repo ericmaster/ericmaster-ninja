@@ -1,0 +1,219 @@
+{
+  "basics": {
+    "name": "Eric Aguayo",
+    "image": "/assets/images/branding/avatar_option_1_mountain_summit_centered.png",
+    "headline": "AI Adoption, Governance & Agentic Systems Architect",
+    "email": "me@ericmaster.ninja",
+    "phone": "+593983337611",
+    "location": "Quito, Pichincha - Ecuador",
+    "website": "https://ericmaster.ninja",
+    "summary": "AI Adoption, Governance & Agentic Systems Architect with 15+ years of enterprise software leadership and an M.S. in Artificial Intelligence (4.00/4.00 GPA). I help organizations move from ad-hoc AI experiments to governed, auditable production workflows—building portable agentic SDLC tooling (agent-fabric, skills-manager, artifacts-manager), bilingual PII redaction microservices, LLM hallucination audit protocols, deterministic guardrails, and privacy-compliant systems aligned with LOPDP and healthcare consent regulations. Experienced executive advisor, technical speaker (FLISOL 2025/2026), and author of practical bilingual AI handbooks."
+  },
+  "skills": [
+    {
+      "name": "AI Governance, Privacy & Risk",
+      "description": "Responsible AI & Compliance",
+      "level": 5,
+      "keywords": [
+        "AI Governance Frameworks",
+        "LLM Hallucination Auditing",
+        "Deterministic Guardrails",
+        "PII Masking (Presidio / spaCy)",
+        "GLiNER Zero-Shot Classification",
+        "Linear-Time Secret Redaction & Trace Sanitization",
+        "LOPDP / Data Export Compliance",
+        "Healthcare Consent Governance (MSP AM 00044-2025)",
+        "Fail-Closed Auth & Host Allowlisting",
+        "Human-in-the-Loop Controls"
+      ]
+    },
+    {
+      "name": "Agentic SDLC & AI Adoption",
+      "description": "Standardization & Enablement",
+      "level": 5,
+      "keywords": [
+        "Enterprise AI Adoption",
+        "Spec-Driven & Agentic Development",
+        "Multi-Harness Agent Governance",
+        "Adversarial Review (Cross-Model)",
+        "Supervisor-Worker Orchestration",
+        "MCP (Model Context Protocol)",
+        "Manifest-Tracked Config Ownership",
+        "Claude Code / Codex / Antigravity / OpenCode",
+        "Technical Workshops & Training"
+      ]
+    },
+    {
+      "name": "Applied AI & Evaluation",
+      "description": "Production RAG & SDKs",
+      "level": 5,
+      "keywords": [
+        "Production RAG Architectures",
+        "Evaluation Benchmarks (RAG Ground-Truth)",
+        "Evidence-Based Rubric Scoring",
+        "Vercel AI SDK",
+        "Google Gen AI SDK (@google/genai)",
+        "Cloudflare Agents SDK",
+        "OpenAI / Anthropic SDKs / AWS Bedrock",
+        "LiteLLM / OpenRouter",
+        "Generative UI Protocols (A2UI)",
+        "PyTorch / TensorFlow"
+      ]
+    },
+    {
+      "name": "Zero Trust Cloud & Platform Delivery",
+      "description": "Enterprise Infrastructure",
+      "level": 5,
+      "keywords": [
+        "Cloudflare Zero Trust / Access / Tunnels",
+        "Cloudflare Workers / D1 / R2 / Vectorize",
+        "AWS (Lambda, RDS, S3, Bedrock)",
+        "Infisical Secrets Management",
+        "Proxmox VE / LXC Isolation",
+        "Docker / Kubernetes / Terraform",
+        "GitHub Actions / GitLab CI",
+        "Platform Delivery & Solution Design"
+      ]
+    },
+    {
+      "name": "AEO / GEO & Architecture",
+      "description": "Entity Authority & Leadership",
+      "level": 5,
+      "keywords": [
+        "Schema.org / JSON-LD",
+        "llms.txt & JSON Resume",
+        "Entity Authority & Knowledge Graphs",
+        "Client Discovery & Stakeholder Alignment",
+        "Cross-Functional Leadership",
+        "TypeScript / Python / Go / PHP / Drupal 11",
+        "PostgreSQL (JSONB / pgvector)"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "company": "Nimblersoft",
+      "position": "Director of Applied AI",
+      "location": "Quito, Ecuador",
+      "date": "Feb 2025 – Present",
+      "summary": "<p>Directing enterprise AI adoption, agentic SDLC governance, privacy engineering, and compliant platform delivery across client and internal teams.</p><ul><li>Authored portable governance tooling: <code>agent-fabric</code> (Go CLI, 12 standardized workflows, 6 harnesses), <code>skills-manager</code> (SSOT registry, 3-way conflict resolution), and <code>artifacts-manager</code> (SvelteKit human-review hub).</li><li>Engineered bilingual PII masking (<code>pii-masking</code>: FastAPI, Presidio, spaCy with Ecuadorian/financial recognizers, false-positive suppression) and isolated <code>gliner-decide-api</code> behind Cloudflare Zero Trust Access.</li><li>Embedded compliance and safety controls in <strong>NimblerCRM</strong> (LOPDP export, atomic rate limits), <strong>Teleconsulta</strong> dev MVP (MSP AM 00044-2025 consent), and <strong>Nimblerbot V2</strong> P1 prototype (sandbox, linear-time redaction).</li><li>Authored bilingual <em>AI Practical Handbook</em> for non-technical readers and led Drupal 11 institutional modernization (MIT <code>gobec_platform</code>, Cooperativa San Cristóbal redesign) with human accountability.</li></ul>",
+      "url": "https://www.nimblersoft.com"
+    },
+    {
+      "company": "Independent Developer / Contractor",
+      "position": "Senior AI Software Engineer & Agentic Systems Consultant",
+      "location": "Quito, Ecuador",
+      "date": "Feb 2025 – Present",
+      "summary": "<p>Advising clients on trustworthy AI implementation, retrieval evaluation, hallucination auditing, and structured AI discoverability.</p><ul><li>Built and tuned enterprise RAG architectures and generative UI protocols for Paftesting/Velir CMS-migration consultancy, establishing ground-truth retrieval benchmarks, chunking optimization, and formal LLM hallucination audit protocols.</li><li>Implemented fail-closed AI application patterns in <strong>Job Posts</strong> (<code>@google/genai</code>, disabled tool calling, host allowlisting, service-token JWT separation) and <strong>Yachak</strong> (RS256 Access JWT verification, CSRF checks).</li><li>Built <strong>SERCOP Monitor</strong> (evidence-based procurement rubric scoring) and implemented Schema.org JSON-LD plus <code>llms.txt</code> governance across client web properties.</li></ul>",
+      "url": "https://ericmaster.ninja"
+    },
+    {
+      "company": "REDSpace",
+      "position": "Senior Web Developer",
+      "location": "Halifax, Canada",
+      "date": "Feb 2021 – Feb 2025",
+      "summary": "<p>Delivered enterprise platforms with privacy-by-design integrations and strict release governance for global media brands.</p><ul><li><strong>nypost.com (AdTech)</strong> – Engineered real-time bidding and LiveRamp identity-resolution integrations with privacy by design.</li><li><strong>bleacherreport.com</strong> – Delivered Drupal GraphQL backend and analytics integrations for a 50M+ MAU platform with E2E-tested release gates.</li><li><strong>la.sonychannel.com &amp; nspower.ca</strong> – Led decoupled migration, LoginRadius SSO/identity integration, and AWS Lambda backends.</li></ul>",
+      "url": "https://www.redspace.com/"
+    },
+    {
+      "company": "Taoti",
+      "position": "Senior Drupal Developer",
+      "location": "United States",
+      "date": "Feb 2020 – Feb 2021",
+      "summary": "<p>Delivered structured-data and accessible CMS platforms for government, healthcare, and NGO organizations.</p><ul><li><strong>wsscwater.com</strong> – Architected Drupal platform serving 1M+ users with complex migration and Schema.org coverage.</li><li><strong>lmi.org, hfsa.org &amp; inee.org</strong> – Delivered decoupled architecture, JSON-LD event schemas, and 5-language Apache Solr retrieval.</li></ul>",
+      "url": "https://taoti.com/"
+    },
+    {
+      "company": "Nimblersoft",
+      "position": "Co-Founder & Software Architect",
+      "location": "Quito, Ecuador",
+      "date": "Jan 2014 – Feb 2020",
+      "summary": "<p>Founded and led enterprise software architecture, client discovery, and governance standards across US and LATAM engagements.</p><ul><li>Implemented Schema.org entity authority across 15+ client properties and automated editorial pipelines reducing production time by 25%.</li><li>Architected <code>usfq.edu.ec</code> and <code>help.blackboard.com</code> (multilingual translation workflow across 10+ languages).</li></ul>",
+      "url": ""
+    },
+    {
+      "company": "Devsu",
+      "position": "Drupal Lead Developer",
+      "location": "Quito, Ecuador",
+      "date": "Feb 2011 – Dec 2013",
+      "summary": "<p>Established engineering standards, trained developers in Git and PHP, and delivered institutional platforms (<code>cotopaxi.k12.ec</code>, <code>quicentro.com.ec</code>).</p>",
+      "url": ""
+    },
+    {
+      "company": "Oshyn Inc.",
+      "position": "Java/PHP Developer",
+      "location": "Quito, Ecuador",
+      "date": "May 2008 – Jul 2010",
+      "summary": "<p>Developed Java and PHP features for US enterprise web clients (<code>eamobile.com</code>, <code>icon4x4.com</code>).</p>",
+      "url": ""
+    }
+  ],
+  "education": [
+    {
+      "institution": "Universidad San Francisco de Quito",
+      "studyType": "Master",
+      "area": "Artificial Intelligence",
+      "score": "4.00/4.00 GPA",
+      "date": "Jan 2026",
+      "url": "https://www.usfq.edu.ec"
+    },
+    {
+      "institution": "Universidad San Francisco de Quito",
+      "studyType": "B.S. / Engineering",
+      "area": "Systems Engineering and Mathematics",
+      "score": "3.91/4.00 GPA",
+      "date": "2008",
+      "url": "https://www.usfq.edu.ec"
+    }
+  ],
+  "certifications": [
+    { "name": "Certified Developer", "issuer": "Acquia", "date": "2015", "url": "" }
+  ],
+  "projects": [
+    {
+      "name": "agent-fabric",
+      "description": "Portable multi-harness agent governance CLI enforcing standardized workflows and manifest ownership across 6 coding tools.",
+      "date": "2025 – 2026",
+      "keywords": ["AI Governance", "Agentic SDLC", "Go"],
+      "url": "https://github.com/ericmaster/agent-fabric"
+    },
+    {
+      "name": "PII Masking & Zero Trust Demo",
+      "description": "Bilingual (EN/ES) PII redaction service with Ecuadorian/financial recognizers, false-positive suppression, and Zero Trust demo.",
+      "date": "2026",
+      "keywords": ["PII Privacy", "Presidio", "LOPDP"],
+      "url": "https://pii-demo.ericmaster.ninja"
+    },
+    {
+      "name": "skills-manager",
+      "description": "SSOT governance CLI for agent skills using survivable unified-diff patches and 3-way conflict resolution.",
+      "date": "2025 – 2026",
+      "keywords": ["AI Tooling", "Governance", "TypeScript"],
+      "url": "https://github.com/ericmaster/skills-manager"
+    },
+    {
+      "name": "informa-t",
+      "description": "MediaHack II prototype for AI-assisted electoral evidence tracing and verifiable journalism workflows.",
+      "date": "Aug 2026",
+      "keywords": ["Evidence Tracing", "Fact-Checking", "RAG"],
+      "url": "https://informa-t.nimblersoft.com/"
+    }
+  ],
+  "profiles": [
+    { "network": "GitHub", "username": "ericmaster", "url": "https://github.com/ericmaster", "icon": "github" },
+    { "network": "LinkedIn", "username": "eric-aguayo", "url": "https://www.linkedin.com/in/eric-aguayo/", "icon": "linkedin" },
+    { "network": "Drupal.org", "username": "ericmaster", "url": "https://www.drupal.org/u/ericmaster", "icon": "drupal" }
+  ],
+  "leadership": [
+    { "name": "FLISOL 2026", "description": "Speaker – OpenClaw AI Agents Workshop", "date": "Apr 2026", "location": "Quito, Ecuador", "url": "https://github.com/ericmaster/taller-openclaw" },
+    { "name": "Hackathon MediaHack II", "description": "Participant", "date": "Aug 2026", "location": "Quito, Ecuador", "url": "https://drive.google.com/file/d/1jrJ5N8ygvMcc_Rfi4fnztj8e-ykya1fB/view" },
+    { "name": "SALA AI 2026", "description": "Participant", "date": "Mar 2026", "location": "Quito, Ecuador", "url": "" },
+    { "name": "Hackathon Conecta Impacto", "description": "Participant", "date": "Feb 2026", "location": "Quito, Ecuador", "url": "" },
+    { "name": "FLISOL 2025", "description": "Speaker", "date": "2025", "location": "Quito, Ecuador", "url": "" }
+  ],
+  "languages": [
+    { "name": "Spanish", "description": "Native", "level": 5 },
+    { "name": "English", "description": "Advanced (Full Professional)", "level": 5 },
+    { "name": "French", "description": "Basic", "level": 2 }
+  ]
+}

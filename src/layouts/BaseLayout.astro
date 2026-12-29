@@ -16,6 +16,8 @@ interface Props {
   robots?: string;
   locale?: Locale;
   ogType?: string;
+  jsonLd?: Record<string, unknown>;
+  alternateLinks?: Array<{ type: string; href: string; title: string }>;
   /** Pass true from layouts that build their own <h1> */
   showPageTitle?: boolean;
   /** Visible <h1> text when it should differ from the SEO/tab title (e.g. a homepage slogan) */
@@ -34,6 +36,8 @@ const {
   robots,
   locale,
   ogType,
+  jsonLd,
+  alternateLinks,
   showPageTitle = true,
   heading,
   centerTitle = false,
@@ -50,7 +54,7 @@ const translationPair = getTranslationPair(Astro.url.pathname);
 
 <html lang={currentLocale}>
   <head>
-    <Head title={title} description={metaDescription} ogImage={ogImage} locale={currentLocale} robots={robots} ogType={ogType} />
+    <Head title={title} description={metaDescription} ogImage={ogImage} locale={currentLocale} robots={robots} ogType={ogType} jsonLd={jsonLd} alternateLinks={alternateLinks} />
     {translationPair && <>
       <link rel="alternate" hreflang="en" href={new URL(translationPair.en, Astro.site || Astro.url.origin)} />
       <link rel="alternate" hreflang="es" href={new URL(translationPair.es, Astro.site || Astro.url.origin)} />

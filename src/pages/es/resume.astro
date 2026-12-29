@@ -2,9 +2,10 @@
 // Spec: docs/specs/resume-positioning.md
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import resumeData from "../../data/resume.es.json";
+import { toPersonProfileJsonLd } from "../../lib/resumeSchema";
+import { SITE_URL } from "../../lib/siteConfig";
 import {
   ResumeHeader,
-  ResumeContactSidebar,
   ResumeNav,
   ResumeSummary,
   ResumeExperience,
@@ -20,23 +21,29 @@ import "../../styles/resume.css";
 const { basics, profiles, experience, education, skills, languages, certifications, projects, leadership } = resumeData;
 const pageTitle = `${basics.name} – Currículum`;
 const metaDescription = `${basics.headline}. ${basics.location}. ${basics.email}`;
+const jsonLd = toPersonProfileJsonLd(resumeData, {
+  pageUrl: `${SITE_URL}/es/resume/`,
+  jsonResumeUrl: `${SITE_URL}/es/resume.json`,
+  pdfUrl: `${SITE_URL}/pdfs/resume-es.pdf`,
+  directoryUrl: `${SITE_URL}/cv/index.json`,
+  lang: "es",
+});
+const alternateLinks = [
+  { type: "application/json", href: `${SITE_URL}/es/resume.json`, title: "JSON Resume (ES)" },
+];
 ---
 
-<BaseLayout pageTitle={pageTitle} description={metaDescription} showPageTitle={false}>
-  <!-- Print-only: show site URL -->
+<BaseLayout pageTitle={pageTitle} description={metaDescription} showPageTitle={false} locale="es" jsonLd={jsonLd} alternateLinks={alternateLinks}>
   <p class="print-url hidden print:block text-xs text-gray-400 text-right pr-4 pt-2">
     {basics.website}
   </p>
 
   <div class="resume-layout">
-    <!-- Sticky sidebar nav (web only) -->
-    <ResumeNav />
+    <ResumeNav locale="es" />
 
-    <!-- Main resume content -->
     <div class="resume-main-content">
-      <h1 class="page-title no-print">Currículum</h1>
+      <p class="page-title no-print" aria-hidden="true">Currículum</p>
 
-      <!-- Action bar (hidden when printing) -->
       <div class="resume-actions no-print">
         <a href="/pdfs/resume-es.pdf" download="Eric_Aguayo_Curriculum.pdf" class="btn-download" aria-label="Descargar currículum en PDF">
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -44,42 +51,18 @@ const metaDescription = `${basics.headline}. ${basics.location}. ${basics.email}
         </a>
       </div>
 
-      <!-- Resume Document -->
       <main id="resume-document" class="resume-document" role="main">
-        <!-- === WEB VIEW: single-column with header === -->
         <ResumeHeader basics={basics} profiles={profiles} />
 
-        <!-- === PRINT 2-COLUMN WRAPPER === -->
-        <div class="print-two-col">
-          <!-- LEFT COLUMN (print only): Contact, Skills, Projects, Languages -->
-          <aside class="print-col-left">
-            <ResumeContactSidebar basics={basics} profiles={profiles} />
-            <ResumeSkills items={skills} id="print-skills-heading" />
-            <ResumeProjects items={projects} id="print-projects-heading" />
-            <ResumeLanguages items={languages} id="print-languages-heading" />
-          </aside>
-
-          <!-- RIGHT COLUMN (print) / main content area (web) -->
-          <div class="print-col-right">
-            <ResumeSummary summary={basics.summary} />
-            <ResumeExperience items={experience} />
-
-            <!-- Web-only duplicates of left-column sections (hidden on print) -->
-            <div class="web-only">
-              <ResumeSkills items={skills} />
-              <ResumeProjects items={projects} />
-            </div>
-
-            <ResumeEducation items={education} />
-            <ResumeCertifications items={certifications} />
-
-            <!-- Web-only duplicate of Languages (hidden on print) -->
-            <div class="web-only">
-              <ResumeLanguages items={languages} />
-            </div>
-
-            <ResumeLeadership items={leadership} />
-          </div>
+        <div class="print-col-right">
+          <ResumeSummary summary={basics.summary} locale="es" />
+          <ResumeExperience items={experience} locale="es" />
+          <ResumeSkills items={skills} locale="es" />
+          <ResumeProjects items={projects} locale="es" />
+          <ResumeEducation items={education} locale="es" />
+          <ResumeCertifications items={certifications} locale="es" />
+          <ResumeLanguages items={languages} locale="es" />
+          <ResumeLeadership items={leadership} locale="es" />
         </div>
       </main>
     </div>

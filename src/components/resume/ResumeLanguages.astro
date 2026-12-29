@@ -7,16 +7,18 @@ interface Language {
 interface Props {
   items: Language[];
   id?: string;
+  locale?: "en" | "es";
 }
 
-const { items, id = "languages-heading" } = Astro.props;
+const { items, id = "languages-heading", locale = "en" } = Astro.props;
+const heading = locale === "es" ? "Idiomas" : "Languages";
 ---
 {items && items.length > 0 && (
   <section class="resume-section" aria-labelledby={id}>
-    <h2 id={id} class="section-title">Languages</h2>
+    <h2 id={id} class="section-title">{heading}</h2>
     <div class="section-content">
       <ul class="lang-list">
-        {items.map((lang: any) => (
+        {items.map((lang: Language) => (
           <li class="lang-item">
             <span class="lang-name">{lang.name}</span>
             <span class="lang-desc">{lang.description}</span>

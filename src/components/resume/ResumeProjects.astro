@@ -1,4 +1,6 @@
 ---
+import { safeUrl } from "../../lib/resumeSchema";
+
 export interface Project {
   name: string;
   description?: string;
@@ -10,34 +12,39 @@ export interface Project {
 export interface Props {
   items: Project[];
   id?: string;
+  locale?: "en" | "es";
 }
 
-const { items, id = "projects-heading" } = Astro.props as Props;
+const { items, id = "projects-heading", locale = "en" } = Astro.props as Props;
+const heading = locale === "es" ? "Proyectos Seleccionados" : "Projects";
 ---
 {items && items.length > 0 && (
   <section class="resume-section" aria-labelledby={id}>
-    <h2 id={id} class="section-title">Projects</h2>
+    <h2 id={id} class="section-title">{heading}</h2>
     <div class="section-content">
-      {items.map((proj: Project) => (
-        <article class="resume-item">
-          <div class="item-header">
-            <div class="item-primary">
-              <h3 class="item-title">
-                {proj.url
-                  ? <a href={proj.url} target="_blank" rel="noopener noreferrer">{proj.name}</a>
-                  : proj.name}
-              </h3>
-              {proj.description && <p class="item-subtitle">{proj.description}</p>}
+      {items.map((proj: Project) => {
+        const href = safeUrl(proj.url);
+        return (
+          <article class="resume-item">
+            <div class="item-header">
+              <div class="item-primary">
+                <h3 class="item-title">
+                  {href
+                    ? <a href={href} target="_blank" rel="noopener noreferrer">{proj.name}</a>
+                    : proj.name}
+                </h3>
+                {proj.description && <p class="item-subtitle">{proj.description}</p>}
+              </div>
+              {proj.date && <time class="item-date">{proj.date}</time>}
             </div>
-            {proj.date && <time class="item-date">{proj.date}</time>}
-          </div>
-          {proj.keywords && proj.keywords.length > 0 && (
-            <ul class="skill-keywords">
-              {proj.keywords.map((kw: string) => <li class="skill-keyword">{kw}</li>)}
-            </ul>
-          )}
-        </article>
-      ))}
+            {proj.keywords && proj.keywords.length > 0 && (
+              <ul class="skill-keywords">
+                {proj.keywords.map((kw: string) => <li class="skill-keyword">{kw}</li>)}
+              </ul>
+            )}
+          </article>
+        );
+      })}
     </div>
   </section>
 )}

@@ -1,0 +1,215 @@
+{
+  "basics": {
+    "name": "Eric Aguayo",
+    "image": "/assets/images/branding/avatar_option_1_mountain_summit_centered.png",
+    "headline": "Senior Solutions Implementation & Platform Migration Engineer",
+    "email": "me@ericmaster.ninja",
+    "phone": "+593983337611",
+    "location": "Quito, Pichincha - Ecuador",
+    "website": "https://ericmaster.ninja",
+    "summary": "Senior Solutions Implementation & Platform Migration Engineer with 15+ years leading complex enterprise CMS migrations (Drupal 7/8/9/10/11, legacy-to-decoupled), multi-system integrations, and institutional platform delivery across government, banking/cooperatives, higher education, healthcare, and global media. Pairs client discovery, technical roadmapping, and bilingual stakeholder leadership with hands-on delivery across PHP/Drupal 11, TypeScript/Node.js, PostgreSQL, AWS, and Cloudflare Serverless—using applied AI and structured data (Schema.org/JSON-LD) as pragmatic accelerators."
+  },
+  "skills": [
+    {
+      "name": "Solutions Design & Platform Migrations",
+      "description": "Acquia Certified · 15+ years",
+      "level": 5,
+      "keywords": [
+        "Solution Design",
+        "Implementation",
+        "Drupal 7/8/9/10/11 Migrations",
+        "Legacy-to-Decoupled Architecture",
+        "Data Migration & Content Modeling",
+        "Multilingual & Multisite Platforms",
+        "Enterprise Architecture",
+        "Acquia / Pantheon / Platform.sh",
+        "WordPress / Decap CMS"
+      ]
+    },
+    {
+      "name": "Enterprise Systems Integration",
+      "description": "APIs, Identity & Payments",
+      "level": 5,
+      "keywords": [
+        "Integrations",
+        "REST / GraphQL APIs",
+        "SSO / OIDC / LoginRadius",
+        "Apache Solr Multilingual Search",
+        "Meta WhatsApp Cloud API",
+        "PayPhone Payment Integration",
+        "Google Meet / Calendar APIs",
+        "LiveRamp Identity Resolution",
+        "Analytics & AdTech Libraries"
+      ]
+    },
+    {
+      "name": "Platform Stack & Databases",
+      "description": "Full-Stack Implementation",
+      "level": 5,
+      "keywords": [
+        "PHP 8.x / Symfony / Laravel",
+        "TypeScript / Node.js / Hono",
+        "React / Next.js / Svelte / Astro",
+        "Python / FastAPI",
+        "PostgreSQL (JSONB, pg_trgm, pgvector)",
+        "MySQL / MariaDB / SQLite / D1",
+        "Redis / Memcached"
+      ]
+    },
+    {
+      "name": "Cloud Delivery, DevOps & Security",
+      "description": "Production Rollouts",
+      "level": 5,
+      "keywords": [
+        "Platform Delivery",
+        "AWS (Lambda, RDS, S3, EC2, VPC, API Gateway)",
+        "Cloudflare Workers / D1 / R2 / Zero Trust",
+        "Docker / Docker Compose / DDEV",
+        "Kubernetes / Terraform / Ansible",
+        "GitHub Actions / GitLab CI",
+        "Proxmox VE / Nginx Hardening",
+        "Playwright E2E Verification"
+      ]
+    },
+    {
+      "name": "Structured Data, AI & Client Leadership",
+      "description": "Discovery & Outcomes",
+      "level": 5,
+      "keywords": [
+        "Client Discovery & Technical Roadmaps",
+        "Cross-Functional Leadership",
+        "Agile (Scrum / Kanban)",
+        "Schema.org / JSON-LD / llms.txt",
+        "Entity Authority & SEO/AEO/GEO",
+        "RAG Architectures for Migrated Content",
+        "LLM Hallucination Auditing",
+        "Agentic SDLC Tooling"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "company": "Nimblersoft",
+      "position": "Director of Applied AI",
+      "location": "Quito, Ecuador",
+      "date": "Feb 2025 – Present",
+      "summary": "<p>Directing enterprise solution implementation, Drupal 11 institutional deliveries, multi-system integrations, and applied AI enablement for client organizations.</p><ul><li>Architected Drupal 11 platform for <strong>MIT</strong> (<code>gobec_platform</code>: PHP 8.3, PostgreSQL 16 <code>pg_trgm</code>, Memcached, DDEV, Cloudflare Access, parallel worktrees via <code>gobec-ops</code>).</li><li>Led institutional platform redesign and Docker Compose dev/UAT stack for <strong>Cooperativa San Cristóbal</strong> (Drupal 11, PHP 8.4, PostgreSQL 16 <code>pgvector</code>, Nginx failover).</li><li>Implemented integrations across <strong>NimblerCRM</strong> (LOPDP export, MCP API), <strong>Papá Noel te Escribe</strong> (PayPhone Ecuador, WhatsApp), and <strong>Teleconsulta</strong> dev MVP (WhatsApp Cloud API, Google Meet, MSP AM 00044-2025 consent).</li><li>Built portable delivery tooling (<code>nestlab-kit</code>, <code>agent-fabric</code>, <code>skills-manager</code>) and CI/CD pipelines across AWS and Cloudflare keeping teams accountable for customer outcomes.</li></ul>",
+      "url": "https://www.nimblersoft.com"
+    },
+    {
+      "company": "Independent Developer / Contractor",
+      "position": "Senior AI Software Engineer & Agentic Systems Consultant",
+      "location": "Quito, Ecuador",
+      "date": "Feb 2025 – Present",
+      "summary": "<p>Delivering CMS migration consulting, enterprise RAG integrations, and structured-data implementations for US and LATAM clients.</p><ul><li>Built and tuned enterprise RAG architectures and generative UI protocols for <strong>Paftesting/Velir</strong> CMS-migration consultancy, establishing retrieval evaluation benchmarks, chunking optimization, and hallucination audits.</li><li>Delivered ongoing Drupal engineering for institutional clients including <code>cogr.edu</code> and architected <strong>meli.run</strong> (React/Next.js, Decap CMS, GitHub Actions CI/CD).</li><li>Implemented Schema.org JSON-LD entity authority and <code>llms.txt</code> discoverability across client properties to strengthen migrated content visibility.</li></ul>",
+      "url": "https://ericmaster.ninja"
+    },
+    {
+      "company": "REDSpace",
+      "position": "Senior Web Developer",
+      "location": "Halifax, Canada",
+      "date": "Feb 2021 – Feb 2025",
+      "summary": "<p>Led complex platform migrations and enterprise integrations for global media and utility brands.</p><ul><li><strong>la.sonychannel.com</strong> – Led architectural migration from legacy Drupal to a decoupled full-stack architecture with Schema.org entity optimization.</li><li><strong>bleacherreport.com</strong> – Engineered Drupal GraphQL backend and analytics library integrations for a 50M+ MAU sports platform with E2E-tested releases.</li><li><strong>nspower.ca &amp; nypost.com</strong> – Integrated LoginRadius SSO/identity, AWS Lambda backends, real-time bidding services, and LiveRamp identity resolution with privacy by design.</li></ul>",
+      "url": "https://www.redspace.com/"
+    },
+    {
+      "company": "Taoti",
+      "position": "Senior Drupal Developer",
+      "location": "United States",
+      "date": "Feb 2020 – Feb 2021",
+      "summary": "<p>Delivered complex migrations, multilingual search, and decoupled platforms for government, healthcare, and NGO clients.</p><ul><li><strong>wsscwater.com</strong> – Architected and launched a responsive Drupal platform serving 1M+ users with complex data migration and Schema.org markup.</li><li><strong>lmi.org</strong> – Refactored tightly coupled frontend into a decoupled, maintainable architecture improving performance and crawlability.</li><li><strong>hfsa.org &amp; inee.org</strong> – Shipped JSON-LD events content system and orchestrated multilingual Apache Solr search across 5 languages.</li></ul>",
+      "url": "https://taoti.com/"
+    },
+    {
+      "company": "Nimblersoft",
+      "position": "Co-Founder & Software Architect",
+      "location": "Quito, Ecuador",
+      "date": "Jan 2014 – Feb 2020",
+      "summary": "<p>Owned client discovery, architecture, and enterprise CMS migrations across US and LATAM organizations.</p><ul><li><strong>help.blackboard.com</strong> – Architected a scalable Drupal migration with a semi-autonomous multilingual translation workflow covering 10+ languages.</li><li><strong>usfq.edu.ec</strong> – Led Digital Marketing web team redesigning the institutional Drupal platform on high-availability infrastructure with Schema.org entity graphs.</li><li>Implemented Schema.org structured data across 15+ client sites and built editorial pipelines reducing content production time by 25%.</li></ul>",
+      "url": ""
+    },
+    {
+      "company": "Devsu",
+      "position": "Drupal Lead Developer",
+      "location": "Quito, Ecuador",
+      "date": "Feb 2011 – Dec 2013",
+      "summary": "<p>Led Drupal implementation and developer training for institutional and commercial platforms (<code>cotopaxi.k12.ec</code>, <code>quicentro.com.ec</code>).</p>",
+      "url": ""
+    },
+    {
+      "company": "Oshyn Inc.",
+      "position": "Java/PHP Developer",
+      "location": "Quito, Ecuador",
+      "date": "May 2008 – Jul 2010",
+      "summary": "<p>Implemented Java and PHP features and integrations for US enterprise client sites (<code>eamobile.com</code>, <code>icon4x4.com</code>).</p>",
+      "url": ""
+    }
+  ],
+  "education": [
+    {
+      "institution": "Universidad San Francisco de Quito",
+      "studyType": "Master",
+      "area": "Artificial Intelligence",
+      "score": "4.00/4.00 GPA",
+      "date": "Jan 2026",
+      "url": "https://www.usfq.edu.ec"
+    },
+    {
+      "institution": "Universidad San Francisco de Quito",
+      "studyType": "B.S. / Engineering",
+      "area": "Systems Engineering and Mathematics",
+      "score": "3.91/4.00 GPA",
+      "date": "2008",
+      "url": "https://www.usfq.edu.ec"
+    }
+  ],
+  "certifications": [
+    { "name": "Certified Developer", "issuer": "Acquia", "date": "2015", "url": "" }
+  ],
+  "projects": [
+    {
+      "name": "gobec-ops (MIT Ecuador)",
+      "description": "Team SSOT, LXC onboarding, and parallel DDEV worktree environment automation for Ecuador's Drupal 11 gobec_platform.",
+      "date": "2026",
+      "keywords": ["Drupal 11", "PostgreSQL 16", "Platform Migration"],
+      "url": "https://ericmaster.ninja"
+    },
+    {
+      "name": "nestlab-kit",
+      "description": "Reusable Node CLI scaffolding Astro + Hono/D1 workspaces with manifest checks and guarded upgrades.",
+      "date": "2025 – 2026",
+      "keywords": ["Node.js", "Astro", "Scaffolding"],
+      "url": "https://github.com/ericmaster/nestlab-kit"
+    },
+    {
+      "name": "PII Masking & Zero Trust Demo",
+      "description": "Bilingual (EN/ES) PII redaction integration layer (FastAPI, Presidio, spaCy) with Cloudflare Workers demo.",
+      "date": "2026",
+      "keywords": ["Integration", "FastAPI", "Zero Trust"],
+      "url": "https://pii-demo.ericmaster.ninja"
+    },
+    {
+      "name": "artifacts-manager",
+      "description": "Multi-project client review hub for interactive HTML and Markdown architecture artifacts.",
+      "date": "2025 – 2026",
+      "keywords": ["SvelteKit", "Client Delivery", "Documentation"],
+      "url": "https://github.com/ericmaster/artifacts-manager"
+    }
+  ],
+  "profiles": [
+    { "network": "GitHub", "username": "ericmaster", "url": "https://github.com/ericmaster", "icon": "github" },
+    { "network": "LinkedIn", "username": "eric-aguayo", "url": "https://www.linkedin.com/in/eric-aguayo/", "icon": "linkedin" },
+    { "network": "Drupal.org", "username": "ericmaster", "url": "https://www.drupal.org/u/ericmaster", "icon": "drupal" }
+  ],
+  "leadership": [
+    { "name": "FLISOL 2026", "description": "Speaker – OpenClaw AI Agents Workshop", "date": "Apr 2026", "location": "Quito, Ecuador", "url": "https://github.com/ericmaster/taller-openclaw" },
+    { "name": "DrupalCamp Costa Rica & Chile", "description": "Speaker", "date": "2015 – 2016", "location": "LATAM", "url": "" },
+    { "name": "DrupalCon Latin America", "description": "Mentor", "date": "2015", "location": "", "url": "" },
+    { "name": "DrupalCamp 2014", "description": "Co-Organizer", "date": "2014", "location": "Guayaquil, Ecuador", "url": "" }
+  ],
+  "languages": [
+    { "name": "Spanish", "description": "Native", "level": 5 },
+    { "name": "English", "description": "Advanced (Full Professional)", "level": 5 },
+    { "name": "French", "description": "Basic", "level": 2 }
+  ]
+}

@@ -1,4 +1,6 @@
 ---
+import { safeUrl } from "../../lib/resumeSchema";
+
 interface Certification {
   name: string;
   issuer: string;
@@ -8,29 +10,34 @@ interface Certification {
 
 interface Props {
   items: Certification[];
+  locale?: "en" | "es";
 }
 
-const { items } = Astro.props;
+const { items, locale = "en" } = Astro.props;
+const heading = locale === "es" ? "Certificaciones" : "Certifications";
 ---
 {items && items.length > 0 && (
   <section class="resume-section" aria-labelledby="certifications-heading">
-    <h2 id="certifications-heading" class="section-title">Certifications</h2>
+    <h2 id="certifications-heading" class="section-title">{heading}</h2>
     <div class="section-content">
-      {items.map((cert: any) => (
-        <article class="resume-item">
-          <div class="item-header">
-            <div class="item-primary">
-              <h3 class="item-title">{cert.name}</h3>
-              <span class="item-subtitle">
-                {cert.url
-                  ? <a href={cert.url} target="_blank" rel="noopener noreferrer">{cert.issuer}</a>
-                  : cert.issuer}
-              </span>
+      {items.map((cert: Certification) => {
+        const href = safeUrl(cert.url);
+        return (
+          <article class="resume-item">
+            <div class="item-header">
+              <div class="item-primary">
+                <h3 class="item-title">{cert.name}</h3>
+                <span class="item-subtitle">
+                  {href
+                    ? <a href={href} target="_blank" rel="noopener noreferrer">{cert.issuer}</a>
+                    : cert.issuer}
+                </span>
+              </div>
+              {cert.date && <time class="item-date">{cert.date}</time>}
             </div>
-            {cert.date && <time class="item-date">{cert.date}</time>}
-          </div>
-        </article>
-      ))}
+          </article>
+        );
+      })}
     </div>
   </section>
 )}

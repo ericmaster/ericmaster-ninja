@@ -9,13 +9,17 @@ interface ResumeSkill {
 interface Props {
   items: ResumeSkill[];
   id?: string;
+  locale?: "en" | "es";
 }
 
-const { items, id = "skills-heading" }: Props = Astro.props;
+const { items, id = "skills-heading", locale = "en" }: Props = Astro.props;
+const heading = locale === "es" ? "Habilidades Técnicas" : "Skills";
+const levelLabel = (lvl: number) =>
+  locale === "es" ? `Nivel ${lvl} de 5` : `Level ${lvl} out of 5`;
 ---
 {items.length > 0 && (
   <section class="resume-section" aria-labelledby={id}>
-    <h2 id={id} class="section-title">Skills</h2>
+    <h2 id={id} class="section-title">{heading}</h2>
     <div class="section-content skills-grid">
       {items.map((skill: ResumeSkill) => (
         <div class="skill-item">
@@ -24,13 +28,12 @@ const { items, id = "skills-heading" }: Props = Astro.props;
             <span class="skill-desc">{skill.description}</span>
           </div>
           {skill.level && (
-            <div class="skill-bar" aria-label={`Level ${skill.level} out of 5`}>
+            <div class="skill-bar" aria-label={levelLabel(skill.level)}>
               {[1,2,3,4,5].map(n => (
                 <span class={`skill-pip ${skill.level && n <= skill.level ? 'filled' : ''}`} />
               ))}
             </div>
           )}
-          <!-- ATS: keywords listed explicitly as text -->
           {skill.keywords && skill.keywords.length > 0 && (
             <ul class="skill-keywords">
               {skill.keywords.map((kw: string) => <li class="skill-keyword">{kw}</li>)}

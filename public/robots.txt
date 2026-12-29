@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /unlisted/
+Disallow: /es/unlisted/
 Sitemap: https://ericmaster.ninja/sitemap-index.xml

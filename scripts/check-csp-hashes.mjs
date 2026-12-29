@@ -2,10 +2,12 @@
 /**
  * Post-build CSP hash guard.
  *
- * Scans every HTML file in ./dist for inline <script> blocks (those without a
- * src attribute). For each one it computes the sha256 hash and checks that the
- * hash appears somewhere in public/_headers. Exits non-zero and prints the
- * missing hashes so they can be pasted straight into _headers.
+ * Scans every HTML file in ./dist using a state-aware HTML5 tag/comment/attribute
+ * tokenizer (not a fragile regex) for inline <script> blocks.
+ * Non-executable `<script type="application/ld+json">` data blocks are exempt
+ * from script-src hashing ONLY when they have a single exact `type` attribute
+ * equal to `application/ld+json`, no `src`, no `on*` handler attributes, no
+ * `</script` sequence, and valid JSON syntax.
  */
 
 import { readFileSync, readdirSync, statSync } from "fs";
@@ -19,11 +21,10 @@ const HEADERS = join(ROOT, "public/_headers");
 
 // ── helpers ──────────────────────────────────────────────────────────────────
 
-function sha256b64(text) {
+export function sha256b64(text) {
   return createHash("sha256").update(text).digest("base64");
 }
 
-/** Recursively collect all .html paths under dir */
 function htmlFiles(dir) {
   const results = [];
   for (const entry of readdirSync(dir)) {
@@ -37,57 +38,192 @@ function htmlFiles(dir) {
   return results;
 }
 
-/** Return content of every inline <script> block (no src attr) in html.
- *  NOTE: CSP hashes the EXACT bytes between the tags — do NOT trim. The raw
- *  content is returned verbatim; we only skip blocks that are whitespace-only. */
-function inlineScripts(html) {
-  const re = /<script(?![^>]*\bsrc\b)[^>]*>([\s\S]*?)<\/script>/g;
-  const found = [];
-  let m;
-  while ((m = re.exec(html)) !== null) {
-    const content = m[1]; // verbatim — this is what the browser hashes
-    if (content.trim()) found.push(content);
+/**
+ * Parse opening-tag attributes into an array of { name, value } pairs.
+ * Handles double-quoted, single-quoted, unquoted, and boolean attributes.
+ */
+export function parseTagAttributes(attrStr) {
+  const attrs = [];
+  let i = 0;
+  const n = attrStr.length;
+  while (i < n) {
+    while (i < n && /[\s/]/.test(attrStr[i])) i++;
+    if (i >= n) break;
+    const nameStart = i;
+    while (i < n && !/[\s=/>]/.test(attrStr[i])) i++;
+    const name = attrStr.slice(nameStart, i).toLowerCase();
+    if (!name) {
+      i++;
+      continue;
+    }
+    while (i < n && /\s/.test(attrStr[i])) i++;
+    let value = "";
+    if (i < n && attrStr[i] === "=") {
+      i++;
+      while (i < n && /\s/.test(attrStr[i])) i++;
+      if (i < n && (attrStr[i] === '"' || attrStr[i] === "'")) {
+        const quote = attrStr[i++];
+        const valStart = i;
+        while (i < n && attrStr[i] !== quote) i++;
+        value = attrStr.slice(valStart, i);
+        if (i < n) i++;
+      } else {
+        const valStart = i;
+        while (i < n && !/[\s>]/.test(attrStr[i])) i++;
+        value = attrStr.slice(valStart, i);
+      }
+    }
+    attrs.push({ name, value });
   }
-  return found;
+  return attrs;
 }
 
-// ── main ─────────────────────────────────────────────────────────────────────
+/**
+ * Strict JSON-LD check against parsed attribute list (exact attribute names,
+ * no `data-type` / `data-src` confusion).
+ */
+export function isStrictJsonLdAttrs(attrStr) {
+  const attrs = parseTagAttributes(attrStr);
+  const typeAttrs = attrs.filter((a) => a.name === "type");
+  if (typeAttrs.length !== 1) return false;
+  if (typeAttrs[0].value.trim().toLowerCase() !== "application/ld+json") return false;
+  if (attrs.some((a) => a.name === "src")) return false;
+  if (attrs.some((a) => a.name.startsWith("on"))) return false;
+  return true;
+}
 
-const headersText = readFileSync(HEADERS, "utf8");
-const files = htmlFiles(DIST);
+/**
+ * Walk HTML ignoring HTML comments and quoted attribute values so `<script>`
+ * inside comments or `>` inside attribute quotes never confuse parsing.
+ */
+export function analyzeInlineScripts(html) {
+  const executableScripts = [];
+  const invalidJsonLd = [];
+  let i = 0;
+  const n = html.length;
 
-// `docs-admin` is a local-only Decap surface (its inline scripts are dev-tool
-// glue) that redirects to /404 via _redirects, so it is never served under
-// the site CSP and its hashes must not pollute the global script-src.
-const PERMISSIVE_PREFIXES = [join(DIST, "docs-admin")];
+  while (i < n) {
+    const lt = html.indexOf("<", i);
+    if (lt === -1) break;
 
-// Collect unique inline-script hashes across the whole dist tree
-const missing = new Map(); // hash → first file path where seen
+    // Skip HTML comments <!-- ... -->
+    if (html.startsWith("<!--", lt)) {
+      const endComment = html.indexOf("-->", lt + 4);
+      i = endComment === -1 ? n : endComment + 3;
+      continue;
+    }
 
-for (const file of files) {
-  if (PERMISSIVE_PREFIXES.some((p) => file.startsWith(p))) continue;
-  const html = readFileSync(file, "utf8");
-  for (const content of inlineScripts(html)) {
-    const hash = `'sha256-${sha256b64(content)}'`;
-    if (!headersText.includes(hash) && !missing.has(hash)) {
-      missing.set(hash, file.replace(DIST, "./dist"));
+    // Check for <script ...> (must be followed by whitespace, /, or >)
+    const slice = html.slice(lt, lt + 8).toLowerCase();
+    if (/^<script(?=[\s/>])/.test(slice)) {
+      // Scan opening tag respecting quoted attribute values
+      let j = lt + 7;
+      let quote = null;
+      while (j < n) {
+        const ch = html[j];
+        if (quote) {
+          if (ch === quote) quote = null;
+        } else if (ch === '"' || ch === "'") {
+          quote = ch;
+        } else if (ch === ">") {
+          break;
+        }
+        j++;
+      }
+      if (j >= n) break;
+      const attrStr = html.slice(lt + 7, j);
+      const attrs = parseTagAttributes(attrStr);
+      const contentStart = j + 1;
+
+      // Find HTML5 closing tag </script\s*>
+      const closeRe = /<\/script[\t\n\f\r /]*>/gi;
+      closeRe.lastIndex = contentStart;
+      const closeMatch = closeRe.exec(html);
+      const contentEnd = closeMatch ? closeMatch.index : n;
+      const content = html.slice(contentStart, contentEnd);
+      i = closeMatch ? closeMatch.index + closeMatch[0].length : n;
+
+      // Exact `src` attribute only (never `data-src` or `title="src=x"`)
+      if (attrs.some((a) => a.name === "src")) continue;
+
+      if (isStrictJsonLdAttrs(attrStr)) {
+        if (/<\/script/i.test(content)) {
+          invalidJsonLd.push("JSON-LD block contains closing script sequence");
+          continue;
+        }
+        try {
+          JSON.parse(content);
+        } catch (err) {
+          invalidJsonLd.push(`Malformed JSON-LD: ${err.message}`);
+        }
+        continue;
+      }
+
+      if (content.trim()) executableScripts.push(content);
+      continue;
+    }
+
+    i = lt + 1;
+  }
+
+  return { executableScripts, invalidJsonLd };
+}
+
+export function checkDistCsp({ distDir = DIST, headersPath = HEADERS } = {}) {
+  const headersText = readFileSync(headersPath, "utf8");
+  const files = htmlFiles(distDir);
+
+  // `docs-admin` is a local-only Decap surface excluded from deployed assets.
+  const PERMISSIVE_PREFIXES = [join(distDir, "docs-admin")];
+
+  const missing = new Map();
+  const jsonLdErrors = [];
+
+  for (const file of files) {
+    if (PERMISSIVE_PREFIXES.some((p) => file.startsWith(p))) continue;
+    const html = readFileSync(file, "utf8");
+    const { executableScripts, invalidJsonLd } = analyzeInlineScripts(html);
+    for (const msg of invalidJsonLd) {
+      jsonLdErrors.push({ file: file.replace(distDir, "./dist"), message: msg });
+    }
+    for (const content of executableScripts) {
+      const hash = `'sha256-${sha256b64(content)}'`;
+      if (!headersText.includes(hash) && !missing.has(hash)) {
+        missing.set(hash, file.replace(distDir, "./dist"));
+      }
     }
   }
+
+  return { missing, jsonLdErrors };
 }
 
-if (missing.size === 0) {
-  console.log("✅  CSP hash check passed — all inline scripts are covered.");
-  process.exit(0);
-}
+// ── CLI entrypoint ───────────────────────────────────────────────────────────
 
-console.error(
-  `\n❌  CSP hash check FAILED — ${missing.size} inline script(s) not in public/_headers:\n`
-);
-for (const [hash, file] of missing) {
-  console.error(`  ${hash}`);
-  console.error(`    first seen: ${file}\n`);
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const { missing, jsonLdErrors } = checkDistCsp();
+
+  if (jsonLdErrors.length > 0) {
+    console.error(`\n❌  CSP/JSON-LD check FAILED — ${jsonLdErrors.length} invalid JSON-LD block(s):\n`);
+    for (const err of jsonLdErrors) {
+      console.error(`  ${err.file}: ${err.message}`);
+    }
+    process.exit(1);
+  }
+
+  if (missing.size === 0) {
+    console.log("✅  CSP hash check passed — all inline scripts are covered and JSON-LD blocks are valid.");
+    process.exit(0);
+  }
+
+  console.error(
+    `\n❌  CSP hash check FAILED — ${missing.size} inline script(s) not in public/_headers:\n`
+  );
+  for (const [hash, file] of missing) {
+    console.error(`  ${hash}`);
+    console.error(`    first seen: ${file}\n`);
+  }
+  console.error(
+    "Add the hashes above to the script-src in public/_headers, then rebuild.\n"
+  );
+  process.exit(1);
 }
-console.error(
-  "Add the hashes above to the script-src in public/_headers, then rebuild.\n"
-);
-process.exit(1);

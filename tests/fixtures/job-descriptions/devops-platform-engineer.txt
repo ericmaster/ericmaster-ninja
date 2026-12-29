@@ -1,0 +1,13 @@
+Role: Senior DevOps & Cloud Platform Engineer
+
+We seek a Senior DevOps & Cloud Platform Engineer to own cloud, edge serverless, container, and self-hosted platform reliability, CI/CD automation, and Zero Trust security.
+
+Core Responsibilities:
+- Architect and operate cloud infrastructure across AWS (EC2, VPC, Lambda, S3, RDS, DynamoDB) and Cloudflare (Workers, Tunnels, Access, Zero Trust, WARP).
+- Automate infrastructure with Terraform (IaC), Ansible, Docker, Docker Compose, Kubernetes (EKS and self-hosted), and Proxmox VE/LXC.
+- Maintain GitHub Actions, GitLab CI, and GitOps (ArgoCD/Flux) pipelines with automated release gates and rollback safety.
+- Enforce Zero Trust networking, firewall egress rules, Nginx hardening/failover, Infisical secrets management, CSP headers, and RS256 JWT verification.
+- Manage Linux/Bash automation, Python/Go CLI tooling, PostgreSQL/Redis operations, and uptime monitoring.
+
+Required Skills:
+AWS, EC2, VPC, Lambda, RDS, S3, Cloudflare Zero Trust, Cloudflare Tunnels, Cloudflare Access, Docker, Docker Compose, Kubernetes, EKS, Terraform, Ansible, GitHub Actions, GitLab CI, ArgoCD, Flux, GitOps, Proxmox VE, LXC, Nginx, Infisical, Linux, Bash, Zero Trust, secrets management, failover.

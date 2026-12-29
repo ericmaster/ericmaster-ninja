@@ -68,9 +68,16 @@ export default defineConfig({
     sitemap({
       filter: (page) => {
         const path = new URL(page).pathname;
-        // Astro generates Spanish-prefixed fallbacks for the canonical /posts/
-        // routes. Keep those aliases reachable, but out of the index sitemap.
-        return !path.includes('/unlisted') && path !== '/es/posts' && !path.startsWith('/es/posts/');
+        // Exclude unlisted profiles, raw markdown fragment routes, and Spanish-prefixed
+        // fallback aliases for canonical /posts/ and /cv/ routes.
+        return (
+          !path.includes('/unlisted') &&
+          !path.startsWith('/content/') &&
+          !path.startsWith('/es/content/') &&
+          path !== '/es/posts' &&
+          !path.startsWith('/es/posts/') &&
+          !path.startsWith('/es/cv/')
+        );
       },
     }),
   ],

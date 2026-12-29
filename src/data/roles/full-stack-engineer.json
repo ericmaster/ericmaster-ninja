@@ -1,0 +1,227 @@
+{
+  "basics": {
+    "name": "Eric Aguayo",
+    "image": "/assets/images/branding/avatar_option_1_mountain_summit_centered.png",
+    "headline": "Senior Full-Stack Software Engineer",
+    "email": "me@ericmaster.ninja",
+    "phone": "+593983337611",
+    "location": "Quito, Pichincha - Ecuador",
+    "website": "https://ericmaster.ninja",
+    "summary": "Senior Full-Stack Software Engineer with 15+ years delivering scalable web platforms, APIs, multi-tenant SaaS, and high-traffic media applications across TypeScript, Node.js, React, Next.js, Svelte/SvelteKit, PHP 8/Drupal 11, and Python. Proven track record shipping reliable backends with PostgreSQL (JSONB, pgvector), GraphQL/REST APIs, Playwright E2E testing, and CI/CD pipelines on Cloudflare Workers and AWS—supporting platforms at 50M+ MAU scale. Fluent in English and Spanish with strong architectural judgment and AI-assisted development productivity."
+  },
+  "skills": [
+    {
+      "name": "Frontend & Web Frameworks",
+      "description": "Modern UI & SSR",
+      "level": 5,
+      "keywords": [
+        "TypeScript",
+        "JavaScript",
+        "React",
+        "Next.js",
+        "Svelte 5 / SvelteKit",
+        "Astro",
+        "Vue.js",
+        "Tailwind CSS",
+        "HTML5 / CSS3",
+        "Alpine.js (CSP)",
+        "Responsive / Accessible UI"
+      ]
+    },
+    {
+      "name": "Backend & API Engineering",
+      "description": "Node, PHP, Python & Go",
+      "level": 5,
+      "keywords": [
+        "Node.js",
+        "Hono",
+        "Express",
+        "PHP 8.x",
+        "Drupal 7/8/9/10/11",
+        "Symfony",
+        "Laravel",
+        "Python",
+        "FastAPI",
+        "Django",
+        "Go",
+        "REST / GraphQL APIs",
+        "Webhooks & SSE"
+      ]
+    },
+    {
+      "name": "Databases, Search & Caching",
+      "description": "10+ years",
+      "level": 5,
+      "keywords": [
+        "PostgreSQL",
+        "Schema Design & Query Tuning",
+        "JSONB",
+        "pgvector / pg_trgm",
+        "MySQL / MariaDB",
+        "SQLite / Cloudflare D1",
+        "Drizzle ORM",
+        "MongoDB",
+        "Redis",
+        "Memcached",
+        "Apache Solr"
+      ]
+    },
+    {
+      "name": "Testing, Quality & CI/CD",
+      "description": "End-to-End Reliability",
+      "level": 5,
+      "keywords": [
+        "Playwright (E2E Testing)",
+        "Unit & Integration Testing",
+        "GitHub Actions",
+        "GitLab CI",
+        "Docker / Docker Compose",
+        "Git / GitFlow",
+        "Scrum / Kanban",
+        "Security Hardening & CSP",
+        "Code & Adversarial Review"
+      ]
+    },
+    {
+      "name": "Cloud, Edge & Applied AI",
+      "description": "Cloudflare, AWS & AI SDKs",
+      "level": 5,
+      "keywords": [
+        "Cloudflare Workers",
+        "Durable Objects",
+        "R2 / KV / Vectorize",
+        "AWS Lambda / RDS / S3 / DynamoDB",
+        "SSO / OIDC / JWT / RBAC",
+        "Vercel AI SDK",
+        "Google Gen AI SDK",
+        "Production RAG",
+        "MCP / Agentic SDLC Tooling"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "company": "Nimblersoft",
+      "position": "Director of Applied AI",
+      "location": "Quito, Ecuador",
+      "date": "Feb 2025 – Present",
+      "summary": "<p>Leading full-stack architecture and delivery of multi-tenant web applications, APIs, and enterprise CMS platforms on Cloudflare Serverless and Drupal 11.</p><ul><li>Architected <strong>NimblerCRM</strong> (Svelte 5, Hono, Workers, D1, R2) with custom fields, atomic rate limiting, renewable PDF leases, LOPDP export, and MCP API.</li><li>Built <strong>Papá Noel te Escribe</strong> (Astro SSR, Workers, D1/R2, PayPhone checkout) and <strong>Teleconsulta</strong> (development telehealth MVP with WhatsApp Cloud API, Google Meet, RBAC, and MSP AM 00044-2025 consent).</li><li>Developed <strong>Nimblerbot V2</strong> (P1 prototype: TypeScript, Svelte, Hono, Durable Objects, D1) with immutable revisions, deterministic sandbox, Meta Embedded Signup, and linear-time trace redaction.</li><li>Built <code>artifacts-manager</code> (SvelteKit/Node), <code>skills-manager</code> (TypeScript CLI), and Drupal 11 platforms for <strong>MIT</strong> (<code>gobec_platform</code>, <code>pg_trgm</code>) and <strong>Cooperativa San Cristóbal</strong> redesign (PHP 8.4, <code>pgvector</code>, Docker Compose dev/UAT).</li></ul>",
+      "url": "https://www.nimblersoft.com"
+    },
+    {
+      "company": "Independent Developer / Contractor",
+      "position": "Senior AI Software Engineer & Agentic Systems Consultant",
+      "location": "Quito, Ecuador",
+      "date": "Feb 2025 – Present",
+      "summary": "<p>Full-stack product engineering, API integrations, and CMS migrations for international clients and startups.</p><ul><li>Built <strong>Job Posts</strong> (Cloudflare Workers, D1, Static Assets, Cron, <code>@google/genai</code>) with fail-closed auth, host allowlisting, and structured job-ingestion APIs.</li><li>Built <strong>Yachak</strong> (Cloudflare Worker, D1, R2, Workers AI Whisper word timestamps, RS256 Access JWT verification), <strong>meli.run</strong> (React/Next.js, Decap CMS, GitHub Actions), and <strong>SERCOP Monitor</strong> (Python/Playwright).</li><li>Developed production RAG and generative UI integrations for Paftesting/Velir CMS-migration consultancy and Drupal engineering for <code>cogr.edu</code>.</li></ul>",
+      "url": "https://ericmaster.ninja"
+    },
+    {
+      "company": "REDSpace",
+      "position": "Senior Web Developer",
+      "location": "Halifax, Canada",
+      "date": "Feb 2021 – Feb 2025",
+      "summary": "<p>Full-stack engineering for high-traffic North American media and utility brands using modern JavaScript/TypeScript, Drupal GraphQL, and AWS.</p><ul><li><strong>bleacherreport.com</strong> – Engineered Drupal GraphQL backend, full-stack features, and analytics data library integrations for a 50M+ MAU platform with E2E-tested releases and cross-team coordination.</li><li><strong>nypost.com (AdTech)</strong> – Developed bid-optimization and real-time bidding services, consolidating first-party and third-party libraries alongside LiveRamp identity resolution with privacy by design.</li><li><strong>la.sonychannel.com &amp; nspower.ca</strong> – Led legacy Drupal migration to a decoupled full-stack architecture, LoginRadius SSO integration, and AWS Lambda serverless backend logic.</li></ul>",
+      "url": "https://www.redspace.com/"
+    },
+    {
+      "company": "Taoti",
+      "position": "Senior Drupal Developer",
+      "location": "United States",
+      "date": "Feb 2020 – Feb 2021",
+      "summary": "<p>Full-stack Drupal and decoupled frontend engineering for government, healthcare, and NGO clients.</p><ul><li><strong>wsscwater.com</strong> – Architected and launched responsive platform serving 1M+ users with complex relational data migration and Schema.org markup.</li><li><strong>lmi.org, hfsa.org &amp; inee.org</strong> – Refactored monolithic frontend into decoupled architecture, shipped JSON-LD events system, and implemented 5-language Apache Solr search.</li></ul>",
+      "url": "https://taoti.com/"
+    },
+    {
+      "company": "Nimblersoft",
+      "position": "Co-Founder & Software Architect",
+      "location": "Quito, Ecuador",
+      "date": "Jan 2014 – Feb 2020",
+      "summary": "<p>Architected and delivered enterprise full-stack web platforms for US and LATAM clients.</p><ul><li>Delivered <code>usfq.edu.ec</code> (high-availability Drupal redesign) and <code>help.blackboard.com</code> (scalable migration with 10+ language workflow).</li><li>Built automated editorial pipelines reducing content production time by 25% and Schema.org markup across 15+ client sites.</li></ul>",
+      "url": ""
+    },
+    {
+      "company": "Devsu",
+      "position": "Drupal Lead Developer",
+      "location": "Quito, Ecuador",
+      "date": "Feb 2011 – Dec 2013",
+      "summary": "<p>Led development teams building Drupal platforms (<code>cotopaxi.k12.ec</code>, <code>quicentro.com.ec</code>) and mentored engineers in Git and PHP.</p>",
+      "url": ""
+    },
+    {
+      "company": "Oshyn Inc.",
+      "position": "Java/PHP Developer",
+      "location": "Quito, Ecuador",
+      "date": "May 2008 – Jul 2010",
+      "summary": "<p>Contributed Java and PHP backend engineering and integrations for US clients (<code>eamobile.com</code>, <code>icon4x4.com</code>).</p>",
+      "url": ""
+    }
+  ],
+  "education": [
+    {
+      "institution": "Universidad San Francisco de Quito",
+      "studyType": "Master",
+      "area": "Artificial Intelligence",
+      "score": "4.00/4.00 GPA",
+      "date": "Jan 2026",
+      "url": "https://www.usfq.edu.ec"
+    },
+    {
+      "institution": "Universidad San Francisco de Quito",
+      "studyType": "B.S. / Engineering",
+      "area": "Systems Engineering and Mathematics",
+      "score": "3.91/4.00 GPA",
+      "date": "2008",
+      "url": "https://www.usfq.edu.ec"
+    }
+  ],
+  "certifications": [
+    { "name": "Certified Developer", "issuer": "Acquia", "date": "2015", "url": "" }
+  ],
+  "projects": [
+    {
+      "name": "artifacts-manager",
+      "description": "SvelteKit/Node multi-project viewer and review hub for interactive HTML and Markdown artifacts.",
+      "date": "2025 – 2026",
+      "keywords": ["SvelteKit", "Node.js", "TypeScript"],
+      "url": "https://github.com/ericmaster/artifacts-manager"
+    },
+    {
+      "name": "skills-manager",
+      "description": "TypeScript CLI managing multi-agent skill symlinks and survivable unified-diff patches with 3-way conflict resolution.",
+      "date": "2025 – 2026",
+      "keywords": ["TypeScript", "Node.js", "CLI"],
+      "url": "https://github.com/ericmaster/skills-manager"
+    },
+    {
+      "name": "PII Masking & Zero Trust Demo",
+      "description": "Full-stack FastAPI + Cloudflare Workers interactive demo for bilingual (EN/ES) PII redaction.",
+      "date": "2026",
+      "keywords": ["Python", "FastAPI", "Cloudflare Workers"],
+      "url": "https://pii-demo.ericmaster.ninja"
+    },
+    {
+      "name": "agent-fabric",
+      "description": "Go CLI distributing 12 portable agent workflows with manifest-tracked ownership across 6 coding harnesses.",
+      "date": "2025 – 2026",
+      "keywords": ["Go", "Shell", "CLI"],
+      "url": "https://github.com/ericmaster/agent-fabric"
+    }
+  ],
+  "profiles": [
+    { "network": "GitHub", "username": "ericmaster", "url": "https://github.com/ericmaster", "icon": "github" },
+    { "network": "LinkedIn", "username": "eric-aguayo", "url": "https://www.linkedin.com/in/eric-aguayo/", "icon": "linkedin" },
+    { "network": "Drupal.org", "username": "ericmaster", "url": "https://www.drupal.org/u/ericmaster", "icon": "drupal" }
+  ],
+  "leadership": [
+    { "name": "FLISOL 2026", "description": "Speaker – OpenClaw AI Agents Workshop", "date": "Apr 2026", "location": "Quito, Ecuador", "url": "https://github.com/ericmaster/taller-openclaw" },
+    { "name": "Hackathon MediaHack II", "description": "Participant", "date": "Aug 2026", "location": "Quito, Ecuador", "url": "https://drive.google.com/file/d/1jrJ5N8ygvMcc_Rfi4fnztj8e-ykya1fB/view" },
+    { "name": "FLISOL 2025", "description": "Speaker", "date": "2025", "location": "Quito, Ecuador", "url": "" },
+    { "name": "DrupalCamp Costa Rica & Chile", "description": "Speaker", "date": "2015 – 2016", "location": "LATAM", "url": "" }
+  ],
+  "languages": [
+    { "name": "Spanish", "description": "Native", "level": 5 },
+    { "name": "English", "description": "Advanced (Full Professional)", "level": 5 },
+    { "name": "French", "description": "Basic", "level": 2 }
+  ]
+}

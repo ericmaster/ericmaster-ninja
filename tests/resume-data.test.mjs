@@ -26,37 +26,27 @@ const FORBIDDEN = [
 ];
 
 const SKILL_ORDER_EN = [
-  "Drupal / CMS",
-  "PHP",
-  "JavaScript / TypeScript",
-  "DevOps & Infrastructure",
-  "Cloudflare / Serverless",
-  "Database & Caching",
-  "Python",
-  "MERN Stack",
-  "Linux / Bash",
-  "Version Control & Agile",
-  "AI / Agentic Systems",
-  "AI-Native Development",
-  "AEO / GEO",
-  "Flutter / Dart",
+  "Solutions Architecture & CMS",
+  "Backend & Full-Stack Engineering",
+  "Cloud, Edge & Serverless",
+  "DevOps, Infrastructure & Security",
+  "Databases, Search & Caching",
+  "Testing, Delivery & Agile",
+  "AI Engineering & Agentic Systems",
+  "AI Governance, Privacy & Tooling",
+  "Structured Data & AI Discoverability (AEO/GEO)",
 ];
 
 const SKILL_ORDER_ES = [
-  "Drupal / CMS",
-  "PHP",
-  "JavaScript / TypeScript",
-  "DevOps e Infraestructura",
-  "Cloudflare / Serverless",
-  "Bases de Datos y Caché",
-  "Python",
-  "Stack MERN",
-  "Linux / Bash",
-  "Control de Versiones y Ágil",
-  "IA / Sistemas Agénticos",
-  "Desarrollo Nativo con IA",
-  "AEO / GEO",
-  "Flutter / Dart",
+  "Arquitectura de Soluciones y CMS",
+  "Ingeniería Backend y Full-Stack",
+  "Nube, Edge y Serverless",
+  "DevOps, Infraestructura y Seguridad",
+  "Bases de Datos, Búsqueda y Caché",
+  "Pruebas, Entrega y Metodologías Ágiles",
+  "Ingeniería de IA y Sistemas Agénticos",
+  "Gobernanza de IA, Privacidad y Herramientas",
+  "Datos Estructurados y Descubribilidad IA (AEO/GEO)",
 ];
 
 function blob(data) {
@@ -194,8 +184,8 @@ describe("bilingual resume positioning contract", () => {
   it("orders delivery skills before AI groups and keeps locale skill order synchronized", () => {
     assert.deepEqual(en.skills.map((s) => s.name), SKILL_ORDER_EN);
     assert.deepEqual(es.skills.map((s) => s.name), SKILL_ORDER_ES);
-    const aiIndexEn = SKILL_ORDER_EN.indexOf("AI / Agentic Systems");
-    const deliveryIndexEn = SKILL_ORDER_EN.indexOf("DevOps & Infrastructure");
+    const aiIndexEn = SKILL_ORDER_EN.indexOf("AI Engineering & Agentic Systems");
+    const deliveryIndexEn = SKILL_ORDER_EN.indexOf("DevOps, Infrastructure & Security");
     assert.ok(deliveryIndexEn < aiIndexEn);
   });
 

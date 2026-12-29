@@ -1,4 +1,6 @@
 ---
+import { safeUrl, sanitizeSummaryHtml } from "../../lib/resumeSchema";
+
 export interface ExperienceItem {
   company: string;
   position: string;
@@ -10,32 +12,37 @@ export interface ExperienceItem {
 
 interface Props {
   items: ExperienceItem[];
+  locale?: "en" | "es";
 }
 
-const { items } = Astro.props as Props;
+const { items, locale = "en" } = Astro.props as Props;
+const heading = locale === "es" ? "Experiencia Laboral" : "Work Experience";
 ---
 {items && items.length > 0 && (
   <section class="resume-section" aria-labelledby="experience-heading">
-    <h2 id="experience-heading" class="section-title">Work Experience</h2>
+    <h2 id="experience-heading" class="section-title">{heading}</h2>
     <div class="section-content">
-      {items.map((job: ExperienceItem) => (
-        <article class="resume-item">
-          <div class="item-header">
-            <div class="item-primary">
-              <!-- ATS: Use strong for job title, separating company and title -->
-              <h3 class="item-title">{job.position}</h3>
-              <span class="item-subtitle">
-                {job.url
-                  ? <a href={job.url} target="_blank" rel="noopener noreferrer">{job.company}</a>
-                  : job.company}
-                {job.location && <span class="item-location"> · {job.location}</span>}
-              </span>
+      {items.map((job: ExperienceItem) => {
+        const companyHref = safeUrl(job.url);
+        const safeSummary = job.summary ? sanitizeSummaryHtml(job.summary) : "";
+        return (
+          <article class="resume-item">
+            <div class="item-header">
+              <div class="item-primary">
+                <h3 class="item-title">{job.position}</h3>
+                <span class="item-subtitle">
+                  {companyHref
+                    ? <a href={companyHref} target="_blank" rel="noopener noreferrer">{job.company}</a>
+                    : job.company}
+                  {job.location && <span class="item-location"> · {job.location}</span>}
+                </span>
+              </div>
+              <time class="item-date">{job.date}</time>
             </div>
-            <time class="item-date">{job.date}</time>
-          </div>
-          {job.summary && <div class="item-summary prose" set:html={job.summary} />}
-        </article>
-      ))}
+            {safeSummary && <div class="item-summary prose" set:html={safeSummary} />}
+          </article>
+        );
+      })}
     </div>
   </section>
 )}

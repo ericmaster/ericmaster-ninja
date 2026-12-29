@@ -2,6 +2,8 @@
 
 > Internal registry of tailored, unlisted resumes created for specific opportunities, roles, and companies.
 > These pages and artifacts are strictly unlisted: excluded from `sitemap.xml`, blocked in `robots.txt`, set to `noindex, nofollow`, and excluded from public site navigation.
+>
+> For publicly accessible, AI-discoverable **role-specific** resume variants (indexed via `/llms.txt`, `/cv/index.json`, and `sitemap-index.xml`, yet kept unlinked from human site navigation), see [`src/data/role-resumes.json`](../src/data/role-resumes.json) and `docs/specs/resume-positioning.md`.
 
 ---
 

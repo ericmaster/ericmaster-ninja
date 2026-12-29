@@ -1,0 +1,14 @@
+Role: Senior Full-Stack Software Engineer
+
+We are looking for a Senior Full-Stack Software Engineer to architect and ship high-traffic web applications, APIs, and multi-tenant SaaS products end to end.
+
+Core Responsibilities:
+- Build modern responsive interfaces with TypeScript, React, Next.js, Svelte/SvelteKit, Astro, and Tailwind CSS.
+- Design resilient backend services and APIs using Node.js, Hono, PHP/Drupal, Python, REST, and GraphQL.
+- Model, index, and optimize relational databases including PostgreSQL (JSONB, pgvector), SQLite/D1, MySQL, and Redis.
+- Implement automated unit, integration, and Playwright E2E tests in GitHub Actions / GitLab CI pipelines.
+- Support authentication, RBAC, SSO/OIDC, webhooks, and security hardening (CSP, fail-closed auth).
+- Collaborate closely with product, design, and engineering teams in English and Spanish.
+
+Required Skills:
+TypeScript, JavaScript, React, Next.js, Svelte, SvelteKit, Node.js, Hono, PHP, Drupal, PostgreSQL, JSONB, pgvector, GraphQL, REST API, Playwright, E2E testing, CI/CD, GitHub Actions, Docker, SSO, OIDC, RBAC, multi-tenant SaaS, Tailwind CSS.

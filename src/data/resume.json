@@ -1,206 +1,4 @@
 {
-  "skills": [
-    {
-      "name": "Drupal / CMS",
-      "description": "Architect · 15+ years",
-      "level": 5,
-      "keywords": [
-        "Enterprise Architecture",
-        "Solution Design",
-        "Implementation",
-        "Integrations",
-        "Custom Module Development",
-        "Drupal 7/8/9/10 Migration",
-        "Decoupled / Headless",
-        "Multilingual Multisite",
-        "WordPress",
-        "Decap CMS",
-        "Acquia / Pantheon"
-      ]
-    },
-    {
-      "name": "PHP",
-      "description": "13+ years",
-      "level": 5,
-      "keywords": [
-        "Drupal",
-        "Laravel",
-        "Symfony"
-      ]
-    },
-    {
-      "name": "JavaScript / TypeScript",
-      "description": "5+ years",
-      "level": 5,
-      "keywords": [
-        "Node",
-        "React",
-        "Next.js",
-        "Vue",
-        "Svelte",
-        "Express"
-      ]
-    },
-    {
-      "name": "DevOps & Infrastructure",
-      "description": "12+ years",
-      "level": 5,
-      "keywords": [
-        "Platform Delivery",
-        "Terraform (IaC)",
-        "Ansible",
-        "Kubernetes (EKS & Self-hosted)",
-        "GitHub Actions",
-        "GitLab Pipelines",
-        "Bitbucket Pipelines",
-        "GitOps (ArgoCD / Flux)",
-        "Docker",
-        "AWS (EC2, VPC, S3, RDS, DynamoDB)"
-      ]
-    },
-    {
-      "name": "Cloudflare / Serverless",
-      "description": "Edge Computing & Zero Trust",
-      "level": 5,
-      "keywords": [
-        "Cloudflare Workers",
-        "Workers KV / D1 / R2",
-        "Vectorize / AI Gateway / AI Search",
-        "Cloudflare One (WARP)",
-        "Cloudflare Tunnels",
-        "Zero Trust",
-        "AWS Lambda",
-        "Serverless Framework",
-        "Wrangler"
-      ]
-    },
-    {
-      "name": "Database & Caching",
-      "description": "10+ years",
-      "level": 4,
-      "keywords": [
-        "MySQL",
-        "PostgreSQL",
-        "MongoDB",
-        "Redis",
-        "DynamoDB"
-      ]
-    },
-    {
-      "name": "Python",
-      "description": "4+ years",
-      "level": 4,
-      "keywords": [
-        "ML / AI",
-        "Django",
-        "FastAPI",
-        "Automation",
-        "TensorFlow",
-        "PyTorch"
-      ]
-    },
-    {
-      "name": "MERN Stack",
-      "description": "Full Stack",
-      "level": 4,
-      "keywords": [
-        "MongoDB",
-        "Express",
-        "React",
-        "Node.js",
-        "Next.js"
-      ]
-    },
-    {
-      "name": "Linux / Bash",
-      "description": "10+ years",
-      "level": 4,
-      "keywords": [
-        "Automation",
-        "DevOps",
-        "Scripting"
-      ]
-    },
-    {
-      "name": "Version Control & Agile",
-      "description": "15+ years",
-      "level": 5,
-      "keywords": [
-        "Git",
-        "GitFlow",
-        "Scrum",
-        "Kanban",
-        "JIRA"
-      ]
-    },
-    {
-      "name": "AI / Agentic Systems",
-      "description": "AI Engineering & MLOps",
-      "level": 5,
-      "keywords": [
-        "Agents in SDLC",
-        "Custom Tooling Harnesses",
-        "Domain Specific Languages (DSL)",
-        "Building & Tuning RAG Architectures",
-        "Agentic Frameworks (Supervisor-Worker)",
-        "Vercel AI SDK (AI SDK Core)",
-        "Google Gen AI SDK",
-        "Cloudflare Agents SDK",
-        "Cloudflare AI Gateway",
-        "LangGraph",
-        "LiteLLM",
-        "Prompt Engineering",
-        "Hallucination Auditing",
-        "MCP",
-        "LangChain",
-        "OpenAI API",
-        "Anthropic SDK",
-        "AWS Bedrock",
-        "OpenRouter",
-        "Generative UI Protocols (A2UI)"
-      ]
-    },
-    {
-      "name": "AI-Native Development",
-      "description": "Copilots & Agentic Tooling",
-      "level": 5,
-      "keywords": [
-        "Cursor",
-        "Claude Code",
-        "Antigravity",
-        "Codex",
-        "OpenCode",
-        "ChatGPT",
-        "Vibe Coding",
-        "Automated IaC Generation",
-        "AI-Assisted CI/CD"
-      ]
-    },
-    {
-      "name": "AEO / GEO",
-      "description": "Answer Engine Optimization",
-      "level": 4,
-      "keywords": [
-        "JSON-LD",
-        "Schema.org",
-        "Entity Authority",
-        "Knowledge Graph Optimization",
-        "Structured Data",
-        "Generative Engine Optimization"
-      ]
-    },
-    {
-      "name": "Flutter / Dart",
-      "description": "Mobile & Cross-Platform",
-      "level": 3,
-      "keywords": [
-        "Flutter",
-        "Dart",
-        "Mobile",
-        "Cross-Platform"
-      ]
-    }
-  ],
   "basics": {
     "name": "Eric Aguayo",
     "image": "/assets/images/branding/avatar_option_1_mountain_summit_centered.png",
@@ -209,8 +7,316 @@
     "phone": "+593983337611",
     "location": "Quito, Pichincha - Ecuador",
     "website": "https://ericmaster.ninja",
-    "summary": "Senior Solutions & Implementation Engineer with 15+ years of full-stack and platform delivery, integrations, and cloud infrastructure for media, education, government, and enterprise clients. I combine technical depth in CMS platforms, serverless architectures, and cloud/AI automation with client discovery, cross-functional leadership, and business outcomes. Recent work includes building and tuning production RAG architectures, generative UI protocols, agentic SDLC tooling (Claude Code, Antigravity, Codex, OpenCode), and Zero Trust edge platforms; AI is a differentiator I apply when it improves delivery, not a prerequisite for the roles I seek."
+    "summary": "Senior Solutions & Implementation Engineer with 15+ years of full-stack and platform delivery, enterprise integrations, and cloud infrastructure for media, financial, education, government, and enterprise clients. I combine hands-on depth in Drupal 11/CMS migrations, TypeScript/Cloudflare serverless architectures, AWS, and DevOps automation with client discovery, cross-functional leadership, and concrete delivery and business outcomes. Recent work includes production RAG systems, agentic SDLC tooling (agent-fabric, skills-manager, artifacts-manager), bilingual PII masking, and Zero Trust edge platforms; AI is a differentiator I apply when it improves delivery, not a prerequisite for the roles I seek."
   },
+  "skills": [
+    {
+      "name": "Solutions Architecture & CMS",
+      "description": "Architect · 15+ years",
+      "level": 5,
+      "keywords": [
+        "Solution Design",
+        "Implementation",
+        "Integrations",
+        "Enterprise Architecture",
+        "Drupal 7/8/9/10/11",
+        "Drupal Migrations",
+        "Decoupled / Headless CMS",
+        "Multilingual Multisite",
+        "Acquia / Pantheon",
+        "WordPress",
+        "Decap CMS"
+      ]
+    },
+    {
+      "name": "Backend & Full-Stack Engineering",
+      "description": "TypeScript, PHP, Python · 15+ years",
+      "level": 5,
+      "keywords": [
+        "TypeScript",
+        "JavaScript",
+        "Node.js",
+        "Hono",
+        "PHP 8.x",
+        "Symfony",
+        "Laravel",
+        "Python",
+        "FastAPI",
+        "Django",
+        "Go",
+        "React",
+        "Next.js",
+        "Svelte / SvelteKit",
+        "Astro",
+        "REST / GraphQL APIs"
+      ]
+    },
+    {
+      "name": "Cloud, Edge & Serverless",
+      "description": "AWS & Cloudflare",
+      "level": 5,
+      "keywords": [
+        "Cloudflare Workers",
+        "Durable Objects",
+        "Workers KV / D1 / R2",
+        "Vectorize",
+        "AI Gateway / AI Search",
+        "Workers AI",
+        "Cloudflare Zero Trust / Access / Tunnels",
+        "AWS Lambda",
+        "EC2 / VPC / S3 / RDS / DynamoDB",
+        "API Gateway",
+        "Serverless Framework"
+      ]
+    },
+    {
+      "name": "DevOps, Infrastructure & Security",
+      "description": "Platform Delivery · 12+ years",
+      "level": 5,
+      "keywords": [
+        "Platform Delivery",
+        "Docker / Docker Compose",
+        "Kubernetes (EKS & Self-hosted)",
+        "Terraform (IaC)",
+        "Ansible",
+        "GitHub Actions",
+        "GitLab CI",
+        "GitOps (ArgoCD / Flux)",
+        "Proxmox VE / LXC",
+        "Nginx Hardening",
+        "Infisical Secrets Management",
+        "Linux / Bash",
+        "SSO / OIDC / Fail-Closed Auth"
+      ]
+    },
+    {
+      "name": "Databases, Search & Caching",
+      "description": "10+ years",
+      "level": 4,
+      "keywords": [
+        "PostgreSQL",
+        "JSONB",
+        "pgvector / pg_trgm",
+        "MySQL / MariaDB",
+        "SQLite / D1",
+        "MongoDB",
+        "Redis",
+        "Memcached",
+        "Apache Solr"
+      ]
+    },
+    {
+      "name": "Testing, Delivery & Agile",
+      "description": "Quality & Leadership · 15+ years",
+      "level": 5,
+      "keywords": [
+        "Playwright (E2E Testing)",
+        "Unit & Integration Testing",
+        "Git / GitFlow",
+        "Scrum / Kanban",
+        "Client Discovery",
+        "Technical Roadmaps",
+        "Cross-Functional Leadership",
+        "Code & Adversarial Review"
+      ]
+    },
+    {
+      "name": "AI Engineering & Agentic Systems",
+      "description": "Applied AI & Production RAG",
+      "level": 5,
+      "keywords": [
+        "Production RAG Architectures",
+        "Retrieval Evaluation Benchmarks",
+        "Agentic SDLC Workflows",
+        "Multi-Agent Orchestration (Supervisor-Worker)",
+        "MCP (Model Context Protocol)",
+        "Vercel AI SDK",
+        "Google Gen AI SDK (@google/genai)",
+        "Cloudflare Agents SDK",
+        "OpenAI / Anthropic SDKs",
+        "AWS Bedrock",
+        "LiteLLM / OpenRouter",
+        "Generative UI Protocols (A2UI)",
+        "Prompt Engineering",
+        "PyTorch / TensorFlow"
+      ]
+    },
+    {
+      "name": "AI Governance, Privacy & Tooling",
+      "description": "Guardrails & Adoption",
+      "level": 5,
+      "keywords": [
+        "LLM Hallucination Auditing",
+        "Deterministic Guardrails",
+        "PII Masking (Presidio / spaCy)",
+        "GLiNER Zero-Shot Classification",
+        "LOPDP / Consent Governance",
+        "Human-in-the-Loop Controls",
+        "Spec-Driven & Agentic Development",
+        "Claude Code",
+        "Codex",
+        "Antigravity",
+        "OpenCode",
+        "Cursor"
+      ]
+    },
+    {
+      "name": "Structured Data & AI Discoverability (AEO/GEO)",
+      "description": "Entity Authority & Search",
+      "level": 4,
+      "keywords": [
+        "JSON-LD",
+        "Schema.org",
+        "llms.txt",
+        "JSON Resume",
+        "Entity Authority",
+        "Knowledge Graph Optimization",
+        "Answer Engine Optimization (AEO)",
+        "Generative Engine Optimization (GEO)"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "company": "Nimblersoft",
+      "position": "Director of Applied AI",
+      "location": "Quito, Ecuador",
+      "date": "Feb 2025 – Present",
+      "summary": "<p>Directing applied AI engineering, enterprise platform delivery, and client solution implementation across institutional and product initiatives.</p><ul><li>Built portable agentic SDLC and AI governance tooling (<code>agent-fabric</code>/Go, <code>skills-manager</code>/TypeScript, <code>artifacts-manager</code>/SvelteKit, <code>nestlab-kit</code>) standardizing multi-harness workflows and human review.</li><li>Engineered bilingual PII masking (<code>pii-masking</code>: FastAPI, Presidio, spaCy with Ecuadorian/financial recognizers) and CPU-native <code>gliner-decide-api</code> on isolated Proxmox LXC behind Cloudflare Zero Trust Access.</li><li>Architected Drupal 11 platforms: MIT (<code>gobec_platform</code>, PostgreSQL 16 <code>pg_trgm</code>, DDEV, parallel worktrees via <code>gobec-ops</code>) and Cooperativa San Cristóbal redesign (PHP 8.4, <code>pgvector</code>, Docker Compose dev/UAT, Nginx failover).</li><li>Built Cloudflare Serverless solutions (Workers, Durable Objects, D1, R2, Vectorize, AI Gateway, Vercel AI SDK, Agents SDK): NimblerCRM (LOPDP export, MCP API) and Papá Noel te Escribe.</li><li>Developed Teleconsulta (multi-instance telehealth MVP verified on synthetic data, MSP AM 00044-2025 consent governance) and Nimblerbot V2 (P1 bot builder, deterministic sandbox, epoch-fenced takeover, linear-time secret redaction).</li><li>Automated CI/CD pipelines (GitHub Actions, GitLab CI) across AWS (Lambda, EC2, RDS, DynamoDB, S3, Bedrock) and Proxmox/Docker/Infisical infrastructure while keeping teams accountable for customer-facing outcomes.</li></ul>",
+      "url": "https://www.nimblersoft.com"
+    },
+    {
+      "company": "Independent Developer / Contractor",
+      "position": "Senior AI Software Engineer & Agentic Systems Consultant",
+      "location": "Quito, Ecuador",
+      "date": "Feb 2025 – Present",
+      "summary": "<p>Designing and implementing production AI integrations, CMS migrations, and automation solutions tied to client discovery and business outcomes.</p><ul><li>Built and tuned enterprise RAG and generative UI for Paftesting/Velir CMS-migration consultancy (ground-truth benchmarks, chunking, hallucination audits) and contributed Drupal work for <code>cogr.edu</code>.</li><li>Built <strong>Job Posts</strong> (Workers, D1, Cron, <code>@google/genai</code>) to score job listings with fail-closed auth, host allowlisting, and disabled tool calling.</li><li>Shipped <strong>Yachak</strong> (Workers AI Whisper timestamps, RS256 Access JWT verification), <strong>SERCOP Monitor</strong> (Python/Playwright evidence rubric), and <strong>meli.run</strong> (Next.js, Decap CMS, GitHub Actions).</li><li>Implemented Schema.org JSON-LD entity markup and <code>llms.txt</code> discoverability across client web properties to improve structured search and answer-engine accuracy.</li></ul>",
+      "url": "https://ericmaster.ninja"
+    },
+    {
+      "company": "REDSpace",
+      "position": "Senior Web Developer",
+      "location": "Halifax, Canada",
+      "date": "Feb 2021 – Feb 2025",
+      "summary": "<p>Delivered high-performance full-stack web platforms and cloud integrations for global media and enterprise utility brands.</p><ul><li><strong>bleacherreport.com</strong> – Engineered Drupal GraphQL backend, full-stack features, and analytics library integrations for a 50M+ MAU sports platform with E2E-tested releases and cross-team coordination.</li><li><strong>nypost.com (AdTech)</strong> – Built bid-optimization and real-time bidding services, consolidating first-party and third-party libraries alongside LiveRamp identity resolution with privacy by design.</li><li><strong>la.sonychannel.com</strong> – Led migration from legacy Drupal to a decoupled full-stack architecture with Schema.org structured data optimization.</li><li><strong>Enterprise Integrations</strong> – Implemented SSO/identity platforms (LoginRadius) and serverless AWS Lambda backends for high-traffic utility portals including <code>nspower.ca</code>.</li></ul>",
+      "url": "https://www.redspace.com/"
+    },
+    {
+      "company": "Taoti",
+      "position": "Senior Drupal Developer",
+      "location": "United States",
+      "date": "Feb 2020 – Feb 2021",
+      "summary": "<p>Delivered full-stack Drupal platforms for government, healthcare, and NGO clients with focus on complex migrations and structured data.</p><ul><li><strong>wsscwater.com</strong> – Architected and launched a responsive Drupal platform serving 1M+ users with complex data migration and Schema.org markup improving search entity coverage.</li><li><strong>lmi.org</strong> – Refactored a tightly coupled frontend into a decoupled, maintainable architecture, improving page performance and search crawlability.</li><li><strong>hfsa.org</strong> – Engineered an events content system with JSON-LD structured data, improving structured-data event discoverability in search engines.</li><li><strong>inee.org</strong> – Orchestrated multilingual search via Apache Solr, enabling structured content retrieval across 5 languages.</li></ul>",
+      "url": "https://taoti.com/"
+    },
+    {
+      "company": "Nimblersoft",
+      "position": "Co-Founder & Software Architect",
+      "location": "Quito, Ecuador",
+      "date": "Jan 2014 – Feb 2020",
+      "summary": "<p>Architected and led enterprise CMS and web platforms for US and LATAM clients from discovery through deployment.</p><ul><li>Engineered automated editorial and content-discovery pipelines that reduced content production time by 25%.</li><li>Implemented Schema.org structured data across 15+ client properties, establishing entity authority and search visibility frameworks.</li><li><strong>usfq.edu.ec</strong> – Led Digital Marketing web development team to redesign the institutional Drupal platform on high-availability infrastructure with Schema.org entity graphs.</li><li><strong>help.blackboard.com</strong> – Architected a scalable Drupal migration with a semi-autonomous multilingual translation workflow covering 10+ languages.</li></ul>",
+      "url": ""
+    },
+    {
+      "company": "Devsu",
+      "position": "Drupal Lead Developer",
+      "location": "Quito, Ecuador",
+      "date": "Feb 2011 – Dec 2013",
+      "summary": "<p>Led Drupal delivery and grew team engineering standards through hands-on technical leadership and training.</p><ul><li>Trained developers in Git workflows, PHP best practices, and modular CMS architecture.</li><li>Built and maintained client Drupal platforms including <code>cotopaxi.k12.ec</code> and <code>quicentro.com.ec</code>.</li></ul>",
+      "url": ""
+    },
+    {
+      "company": "Oshyn Inc.",
+      "position": "Java/PHP Developer",
+      "location": "Quito, Ecuador",
+      "date": "May 2008 – Jul 2010",
+      "summary": "<p>Contributed Java and PHP engineering for US enterprise client web platforms.</p><ul><li>Developed backend features and integrations for client sites including <code>eamobile.com</code> and <code>icon4x4.com</code>.</li></ul>",
+      "url": ""
+    }
+  ],
+  "education": [
+    {
+      "institution": "Universidad San Francisco de Quito",
+      "studyType": "Master",
+      "area": "Artificial Intelligence",
+      "score": "4.00/4.00 GPA",
+      "date": "Jan 2026",
+      "url": "https://www.usfq.edu.ec"
+    },
+    {
+      "institution": "Universidad San Francisco de Quito",
+      "studyType": "B.S. / Engineering",
+      "area": "Systems Engineering and Mathematics",
+      "score": "3.91/4.00 GPA",
+      "date": "2008",
+      "url": "https://www.usfq.edu.ec"
+    }
+  ],
+  "certifications": [
+    {
+      "name": "Certified Developer",
+      "issuer": "Acquia",
+      "date": "2015",
+      "url": ""
+    }
+  ],
+  "projects": [
+    {
+      "name": "agent-fabric",
+      "description": "Go CLI installing 12 portable agent workflows across Claude Code, Codex, Antigravity CLI, OpenCode, Kilo, and Pi with manifest-tracked ownership.",
+      "date": "2025 – 2026",
+      "keywords": ["Go", "Shell", "Agentic SDLC", "AI Governance"],
+      "url": "https://github.com/ericmaster/agent-fabric"
+    },
+    {
+      "name": "skills-manager",
+      "description": "TypeScript SSOT agent skill registry managing multi-agent symlinks and survivable unified-diff patches with 3-way conflict resolution.",
+      "date": "2025 – 2026",
+      "keywords": ["TypeScript", "Node.js", "CLI", "AI Tooling"],
+      "url": "https://github.com/ericmaster/skills-manager"
+    },
+    {
+      "name": "artifacts-manager",
+      "description": "SvelteKit/Node multi-project viewer and review hub for interactive HTML and Markdown agent-generated artifacts.",
+      "date": "2025 – 2026",
+      "keywords": ["SvelteKit", "Node.js", "Human-in-the-Loop"],
+      "url": "https://github.com/ericmaster/artifacts-manager"
+    },
+    {
+      "name": "PII Masking & Zero Trust Demo",
+      "description": "Bilingual (EN/ES) PII redaction microservice (FastAPI, Microsoft Presidio, spaCy) with Ecuadorian/financial recognizers and Cloudflare Workers interactive demo.",
+      "date": "2026",
+      "keywords": ["Python", "FastAPI", "Presidio", "Cloudflare Workers"],
+      "url": "https://pii-demo.ericmaster.ninja"
+    },
+    {
+      "name": "informa-t",
+      "description": "MediaHack II hackathon prototype for AI-assisted electoral evidence tracing and structured fact-checking for journalists.",
+      "date": "Aug 2026",
+      "keywords": ["RAG", "Fact-Checking", "AI Governance"],
+      "url": "https://informa-t.nimblersoft.com/"
+    }
+  ],
+  "profiles": [
+    {
+      "network": "GitHub",
+      "username": "ericmaster",
+      "url": "https://github.com/ericmaster",
+      "icon": "github"
+    },
+    {
+      "network": "LinkedIn",
+      "username": "eric-aguayo",
+      "url": "https://www.linkedin.com/in/eric-aguayo/",
+      "icon": "linkedin"
+    },
+    {
+      "network": "Drupal.org",
+      "username": "ericmaster",
+      "url": "https://www.drupal.org/u/ericmaster",
+      "icon": "drupal"
+    }
+  ],
   "leadership": [
     {
       "name": "Hackathon MediaHack II",
@@ -221,10 +327,10 @@
     },
     {
       "name": "FLISOL 2026",
-      "description": "Speaker",
+      "description": "Speaker – OpenClaw AI Agents Workshop",
       "date": "Apr 2026",
       "location": "Quito, Ecuador",
-      "url": ""
+      "url": "https://github.com/ericmaster/taller-openclaw"
     },
     {
       "name": "SALA AI 2026",
@@ -283,130 +389,6 @@
       "url": ""
     }
   ],
-  "education": [
-    {
-      "institution": "Universidad San Francisco de Quito",
-      "studyType": "Master",
-      "area": "Artificial Intelligence",
-      "score": "4.00/4.00 GPA",
-      "date": "2026",
-      "url": "https://www.usfq.edu.ec"
-    },
-    {
-      "institution": "Universidad San Francisco de Quito",
-      "studyType": "Engineering",
-      "area": "Systems Engineering and Mathematics",
-      "score": "3.91/4.00 GPA",
-      "date": "2008",
-      "url": "https://www.usfq.edu.ec"
-    }
-  ],
-  "experience": [
-    {
-      "company": "Nimblersoft",
-      "position": "Director of Applied AI",
-      "location": "Quito, Ecuador",
-      "date": "Feb 2025 – Present",
-      "summary": "<p>Directing applied AI engineering and solution delivery across client and internal initiatives, translating operational needs into production-ready AI systems, platform capabilities, and delivery practices.</p><ul><li>Set technical direction for DataOps/MLOps pipelines, serverless platforms, and agentic systems, integrating agents into the SDLC through custom harnesses and supervisor-worker workflows using agentic tooling (Claude Code, Antigravity, Codex, OpenCode), MCP, provider APIs, and internal tooling.</li><li>Led engineering, architecture, and tuning of production RAG architectures and generative UI protocols on Cloudflare Serverless using the Vercel AI SDK (AI SDK Core), Cloudflare AI Gateway, OpenRouter, Workers AI, Workers, D1, R2, Vectorize, and AI Search, optimizing retrieval precision and real-time interaction.</li><li>Guided implementation of a Cloudflare Agents SDK Durable Object for lead collection and human-in-the-loop workflows, preserving a rollback path to the existing Hono service.</li><li>Designed in-process LangGraph orchestration for internal operational workflows covering triage, execution, merge, dependency scanning, and monitoring.</li><li>Directed automation of DataOps/MLOps workflows with GitHub Actions and GitLab Pipelines across AWS (Bedrock, Lambda, EC2, RDS, DynamoDB, S3) to support client and internal platform delivery.</li><li>Established MCP-assisted practices for infrastructure decisions and automation while keeping people accountable for customer-facing outcomes.</li></ul>",
-      "url": "https://www.nimblersoft.com"
-    },
-    {
-      "company": "Independent Developer / Contractor",
-      "position": "Senior AI Software Engineer & Agentic Systems Consultant",
-      "location": "Quito, Ecuador",
-      "date": "Feb 2025 – Present",
-      "summary": "<p>Designing and implementing AI-native solutions and integrations for clients and startups, tying technical delivery to customer outcomes.</p><ul><li>Built and tuned enterprise RAG architectures and generative UI protocols for Paftesting/Velir CMS-migration consultancy, establishing ground-truth retrieval evaluation benchmarks, chunking optimization, and hallucination auditing to guarantee factual precision.</li><li>Built <strong>job-posts</strong>, a job-ingestion and fit-scoring application using the Google Gen AI SDK (<code>@google/genai</code>) to evaluate job listings against a structured profile with fail-closed authentication, host allowlisting, and disabled tools/function calling.</li><li>Conducted LLM Hallucination Audits for client AI integrations, establishing structured evaluation protocols and flagging schema gaps relevant to answer-engine trustworthiness.</li><li>Implemented Schema.org structured data and JSON-LD markup across multiple client properties to support entity authority and brand discoverability for Generative Engines (AEO/GEO).</li><li>Architected meli.run: Athlete Profile & Blog Platform using React/Next.js, Decap CMS, and GitHub Actions CI/CD with structured data for AI-engine indexability.</li></ul>",
-      "url": "https://ericmaster.ninja"
-    },
-    {
-      "company": "REDSpace",
-      "position": "Senior Web Developer",
-      "location": "Halifax, Canada",
-      "date": "Feb 2021 – Feb 2025",
-      "summary": "<p>Delivered high-performance full-stack solutions and scalable infrastructure for top-tier global media brands, bridging the gap between frontend excellence and backend robustness.</p><ul><li><strong>bleacherreport.com</strong> – Spearheaded full-stack engineering and analytics data library integration for a 50M+ MAU sports platform, optimizing frontend delivery through E2E-tested features and cross-team coordination on library integrations.</li><li><strong>nypost.com (AdTech)</strong> – Engineered specialized bid-optimization libraries and real-time bidding services, driving the integration, consolidation and optimization of custom and first-party libraries alongside identity-resolution services like LiveRamp, with privacy by design.</li><li><strong>la.sonychannel.com</strong> – Led the architectural migration of legacy Drupal systems to a modern, decoupled full-stack architecture with Schema.org entity optimization.</li><li><strong>Enterprise Integration</strong> – Orchestrated complex full-stack deployments including SSO/Identity platforms (LoginRadius) and serverless backend logic (AWS Lambda) for high-traffic utilities like nspower.ca.</li></ul>",
-      "url": "https://www.redspace.com/"
-    },
-    {
-      "company": "Taoti",
-      "position": "Senior Drupal Developer",
-      "location": "United States",
-      "date": "Feb 2020 – Feb 2021",
-      "summary": "<p>Delivered full-stack Drupal platforms for government, health, and NGO clients with emphasis on structured data and AI-engine-friendly architecture.</p><ul><li>wsscwater.com – Architected and launched a responsive Drupal platform serving 1M+ users with complex data migration; implemented Schema.org markup improving knowledge-graph entity coverage.</li><li>lmi.org – Refactored tightly coupled frontend into a decoupled, maintainable architecture, improving page performance and data crawlability for AI engines.</li><li>hfsa.org – Engineered events content system with JSON-LD structured data, improving event entity discoverability in answer engines.</li><li>inee.org – Orchestrated multilingual content search via Apache Solr, enabling structured content retrieval across 5 languages.</li></ul>",
-      "url": "https://taoti.com/"
-    },
-    {
-      "company": "Nimblersoft",
-      "position": "Co-Founder & Software Architect",
-      "location": "Quito, Ecuador",
-      "date": "Jan 2014 – Feb 2020",
-      "summary": "<p>Architected and led enterprise platforms for US and LATAM clients, pioneering Knowledge Graph and entity optimization strategies alongside agentic editorial workflows.</p><ul><li>Engineered Agentic RAG Interfaces for content-discovery workflows, integrating AI-assisted editorial pipelines that reduced content production time by 25%.</li><li>Implemented Schema.org optimization initiatives across 15+ client properties, establishing entity authority frameworks that improved generative engine citation rates.</li><li>usfq.edu.ec – Orchestrated Digital Marketing web development team; redesigned institutional platform in Drupal with high-availability infrastructure and Schema.org entity graphs for institutional authority.</li><li>help.blackboard.com – Architected scalable Drupal migration with a semi-autonomous multilingual translation workflow, optimizing structured content for AI-engine indexability across 10+ languages.</li></ul>",
-      "url": ""
-    },
-    {
-      "company": "Devsu",
-      "position": "Drupal Lead Developer",
-      "date": "Feb 2011 – Dec 2013",
-      "summary": "<p>Led Drupal development and supported the growth of the development team through hands-on technical leadership and training.</p><ul><li>Trained developers in Git and PHP.</li><li>Built and maintained Drupal sites including cotopaxi.k12.ec and quicentro.com.ec.</li></ul>",
-      "url": ""
-    },
-    {
-      "company": "Oshyn Inc.",
-      "position": "Java/PHP Developer",
-      "date": "May 2008 – Jul 2010",
-      "summary": "<p>Contributed Java and PHP development to client web projects.</p><ul><li>Contributed to the development of eamobile.com and icon4x4.com.</li></ul>",
-      "url": ""
-    }
-  ],
-  "profiles": [
-    {
-      "network": "GitHub",
-      "username": "ericmaster",
-      "url": "https://github.com/ericmaster",
-      "icon": "github"
-    },
-    {
-      "network": "LinkedIn",
-      "username": "eric-aguayo",
-      "url": "https://www.linkedin.com/in/eric-aguayo/",
-      "icon": "linkedin"
-    },
-    {
-      "network": "Drupal.org",
-      "username": "ericmaster",
-      "url": "https://www.drupal.org/u/ericmaster",
-      "icon": "drupal"
-    }
-  ],
-  "certifications": [
-    {
-      "name": "Certified Developer",
-      "issuer": "Acquia",
-      "date": "2015",
-      "url": ""
-    }
-  ],
-  "projects": [
-    {
-      "name": "Quiz Generator",
-      "description": "A Svelte-based web application for a Quiz generator, created using Vite",
-      "date": "",
-      "keywords": [
-        "Svelte",
-        "Vite"
-      ],
-      "url": "https://github.com/ericmaster/quiz-generator"
-    },
-    {
-      "name": "Docker VSCode Server Tunnel",
-      "description": "A dockerized version of VSCode accessible remotely via vscode.dev",
-      "date": "",
-      "keywords": [
-        "Docker",
-        "VSCode"
-      ],
-      "url": "https://github.com/ericmaster/docker-code-tunnel"
-    }
-  ],
   "languages": [
     {
       "name": "Spanish",
@@ -415,7 +397,7 @@
     },
     {
       "name": "English",
-      "description": "Advanced",
+      "description": "Advanced (Full Professional)",
       "level": 5
     },
     {

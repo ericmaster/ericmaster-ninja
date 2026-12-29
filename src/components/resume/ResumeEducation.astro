@@ -1,4 +1,6 @@
 ---
+import { safeUrl } from "../../lib/resumeSchema";
+
 interface Education {
   institution: string;
   url?: string;
@@ -10,32 +12,38 @@ interface Education {
 
 interface Props {
   items: Education[];
+  locale?: "en" | "es";
 }
 
-const { items } = Astro.props;
+const { items, locale = "en" } = Astro.props;
+const heading = locale === "es" ? "Educación" : "Education";
+const prep = locale === "es" ? "en" : "in";
 ---
 {items && items.length > 0 && (
   <section class="resume-section" aria-labelledby="education-heading">
-    <h2 id="education-heading" class="section-title">Education</h2>
+    <h2 id="education-heading" class="section-title">{heading}</h2>
     <div class="section-content">
-      {items.map((edu: any) => (
-        <article class="resume-item">
-          <div class="item-header">
-            <div class="item-primary">
-              <h3 class="item-title">{edu.studyType} in {edu.area}</h3>
-              <span class="item-subtitle">
-                {edu.url
-                  ? <a href={edu.url} target="_blank" rel="noopener noreferrer">{edu.institution}</a>
-                  : edu.institution}
-              </span>
+      {items.map((edu: Education) => {
+        const href = safeUrl(edu.url);
+        return (
+          <article class="resume-item">
+            <div class="item-header">
+              <div class="item-primary">
+                <h3 class="item-title">{edu.studyType} {prep} {edu.area}</h3>
+                <span class="item-subtitle">
+                  {href
+                    ? <a href={href} target="_blank" rel="noopener noreferrer">{edu.institution}</a>
+                    : edu.institution}
+                </span>
+              </div>
+              <div class="item-date-group">
+                <time class="item-date">{edu.date}</time>
+                {edu.score && <span class="item-score">{edu.score}</span>}
+              </div>
             </div>
-            <div class="item-date-group">
-              <time class="item-date">{edu.date}</time>
-              {edu.score && <span class="item-score">{edu.score}</span>}
-            </div>
-          </div>
-        </article>
-      ))}
+          </article>
+        );
+      })}
     </div>
   </section>
 )}

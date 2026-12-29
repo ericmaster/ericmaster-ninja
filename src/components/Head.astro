@@ -1,6 +1,13 @@
 ---
 import { SITE_NAME, DEFAULT_META_DESCRIPTION, DEFAULT_OG_IMAGE, SITE_URL, TWITTER_HANDLE } from "../lib/siteConfig";
+import { serializeJsonLd } from "../lib/resumeSchema";
 import { getLangFromUrl } from "../i18n/utils";
+
+interface AlternateLink {
+  type: string;
+  href: string;
+  title: string;
+}
 
 interface Props {
   title: string;
@@ -10,6 +17,8 @@ interface Props {
   ogType?: string;
   locale?: string;
   robots?: string;
+  jsonLd?: Record<string, unknown>;
+  alternateLinks?: AlternateLink[];
 }
 
 const lang = getLangFromUrl(Astro.url);
@@ -21,6 +30,8 @@ const {
   ogImage = `${SITE_URL}${DEFAULT_OG_IMAGE}`,
   ogType = "website",
   robots,
+  jsonLd,
+  alternateLinks = [],
 } = Astro.props;
 
 const description = Astro.props.description || DEFAULT_META_DESCRIPTION[(locale as "en" | "es")] || DEFAULT_META_DESCRIPTION.en;
@@ -39,6 +50,12 @@ const fullTitle = `${siteName} | ${title}`;
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <title>{fullTitle}</title>
 <link rel="canonical" href={canonicalUrl} />
+
+<!-- AI / Machine-Readable Discovery -->
+<link rel="alternate" type="text/markdown" href={`${SITE_URL}/llms.txt`} title="LLM Profile & Role-Specific Resumes" />
+{alternateLinks.map((alt) => (
+  <link rel="alternate" type={alt.type} href={alt.href} title={alt.title} />
+))}
 
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content={ogType} />
@@ -63,3 +80,5 @@ const fullTitle = `${siteName} | ${title}`;
 
 <!-- Katex CSS -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous" />
+
+{jsonLd && <script type="application/ld+json" set:html={serializeJsonLd(jsonLd)} />}

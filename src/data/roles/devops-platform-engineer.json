@@ -1,0 +1,211 @@
+{
+  "basics": {
+    "name": "Eric Aguayo",
+    "image": "/assets/images/branding/avatar_option_1_mountain_summit_centered.png",
+    "headline": "Senior DevOps & Cloud Platform Engineer",
+    "email": "me@ericmaster.ninja",
+    "phone": "+593983337611",
+    "location": "Quito, Pichincha - Ecuador",
+    "website": "https://ericmaster.ninja",
+    "summary": "Senior DevOps & Cloud Platform Engineer with 12+ years operating Linux, cloud, CI/CD, and web/platform infrastructure across AWS, Cloudflare, Docker, and Proxmox VE. Hands-on with Cloudflare Zero Trust (Tunnels, Access, WARP), Infisical secrets management, Nginx hardening and failover, GitHub Actions, GitLab CI, and container orchestration/IaC tooling (Kubernetes, Terraform, Ansible, ArgoCD/Flux). Strong software engineering foundation (15+ years) enables fail-closed security gates, reliable release automation, and AI-enabled platform operations."
+  },
+  "skills": [
+    {
+      "name": "Cloud & Edge Platforms",
+      "description": "AWS & Cloudflare · 12+ years",
+      "level": 5,
+      "keywords": [
+        "AWS (EC2, VPC, Lambda, S3, RDS, DynamoDB, API Gateway, Bedrock)",
+        "Cloudflare Workers & Durable Objects",
+        "Cloudflare Zero Trust / Access / Tunnels / WARP",
+        "Workers KV / D1 / R2 / Vectorize / AI Gateway",
+        "Acquia / Pantheon / Platform.sh",
+        "Serverless Framework & Wrangler"
+      ]
+    },
+    {
+      "name": "Containers, IaC & Virtualization",
+      "description": "Platform Delivery",
+      "level": 5,
+      "keywords": [
+        "Platform Delivery",
+        "Docker & Docker Compose",
+        "Kubernetes (EKS & Self-hosted)",
+        "Terraform (IaC)",
+        "Ansible",
+        "Proxmox VE / LXC Fleet Management",
+        "DDEV",
+        "Nginx Reverse Proxy & Failover"
+      ]
+    },
+    {
+      "name": "CI/CD, GitOps & Automation",
+      "description": "Release Engineering",
+      "level": 5,
+      "keywords": [
+        "GitHub Actions",
+        "GitLab CI / Pipelines",
+        "Bitbucket Pipelines",
+        "GitOps (ArgoCD / Flux)",
+        "Linux / Bash Scripting",
+        "Python / Go CLI Automation",
+        "Playwright E2E Release Gates",
+        "Automated IaC & AI-Assisted CI/CD"
+      ]
+    },
+    {
+      "name": "Security, Secrets & Observability",
+      "description": "Zero Trust & Hardening",
+      "level": 5,
+      "keywords": [
+        "Infisical Secrets Management",
+        "SSO / OIDC / RS256 JWT Verification",
+        "Fail-Closed Authentication",
+        "CSP & Security Headers",
+        "O(N) Trace & Secret Redaction",
+        "Nginx Hardening & Firewall Egress Rules",
+        "PII Masking (Presidio / spaCy)",
+        "Uptime Monitoring & Rollback Safety"
+      ]
+    },
+    {
+      "name": "Data Stores & Application Stack",
+      "description": "Production Operations",
+      "level": 4,
+      "keywords": [
+        "PostgreSQL 16 (pg_trgm, pgvector)",
+        "MySQL / MariaDB",
+        "Redis / Memcached",
+        "MongoDB / DynamoDB",
+        "Apache Solr",
+        "TypeScript / Node.js / PHP 8 / Python",
+        "Drupal 11"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "company": "Nimblersoft",
+      "position": "Director of Applied AI",
+      "location": "Quito, Ecuador",
+      "date": "Feb 2025 – Present",
+      "summary": "<p>Directing cloud, edge, and self-hosted platform operations, CI/CD automation, and security hardening across client and internal infrastructure.</p><ul><li>Managed multi-node Proxmox VE/LXC infrastructure with Cloudflare Tunnels, Zero Trust Access, and Infisical secret injection for internal platforms (Mattermost, Plane/Projektor, Vaultwarden, SilverBullet, monitoring).</li><li>Built <code>gobec-ops</code> automation for MIT's isolated Drupal 11 LXC environment (DDEV, parallel Git worktrees, egress firewalling, Cloudflare Access) and Cooperativa San Cristóbal Docker Compose dev/UAT with Nginx failover.</li><li>Deployed CPU-isolated <code>gliner-decide-api</code> (systemd, loopback behind Zero Trust Access) and containerized bilingual <code>pii-masking</code> microservice (FastAPI, Docker Compose).</li><li>Automated GitHub Actions and GitLab CI pipelines across AWS and Cloudflare Workers/D1/R2/Durable Objects, enforcing CSP hash checks, atomic rate limits, linear-time trace redaction, and rollback paths.</li><li>Authored portable release tooling (<code>agent-fabric</code>/Go, <code>nestlab-kit</code>) with manifest-tracked file ownership and guarded upgrade checks.</li></ul>",
+      "url": "https://www.nimblersoft.com"
+    },
+    {
+      "company": "Independent Developer / Contractor",
+      "position": "Senior AI Software Engineer & Agentic Systems Consultant",
+      "location": "Quito, Ecuador",
+      "date": "Feb 2025 – Present",
+      "summary": "<p>Designing secure serverless platforms, CI/CD workflows, and automated monitoring services for client engagements.</p><ul><li>Built <strong>Job Posts</strong> (Cloudflare Workers, D1, Cron triggers) with fail-closed auth, host allowlisting, service-token JWT isolation, and daily purge jobs.</li><li>Shipped <strong>Yachak</strong> (Workers + D1 + R2) enforcing RS256 Cloudflare Access JWT verification, CSRF origin checks, and safe R2 deletion retries, plus GitHub Actions CI/CD for <strong>meli.run</strong>.</li><li>Built <strong>SERCOP Monitor</strong> (Python/Playwright, systemd web service behind Cloudflare Access) and consulted on cloud/CMS migration infrastructure for Paftesting/Velir and <code>cogr.edu</code>.</li></ul>",
+      "url": "https://ericmaster.ninja"
+    },
+    {
+      "company": "REDSpace",
+      "position": "Senior Web Developer",
+      "location": "Halifax, Canada",
+      "date": "Feb 2021 – Feb 2025",
+      "summary": "<p>Supported high-availability cloud deployments and CI/CD delivery for global media and enterprise utility platforms.</p><ul><li><strong>bleacherreport.com</strong> – Delivered production features and analytics library integrations for a 50M+ MAU platform with E2E-gated releases and multi-team coordination.</li><li><strong>nspower.ca &amp; la.sonychannel.com</strong> – Orchestrated AWS Lambda serverless backends, LoginRadius SSO/identity integration, and decoupled platform migrations.</li><li><strong>nypost.com (AdTech)</strong> – Engineered real-time bidding and privacy-by-design LiveRamp identity integrations.</li></ul>",
+      "url": "https://www.redspace.com/"
+    },
+    {
+      "company": "Taoti",
+      "position": "Senior Drupal Developer",
+      "location": "United States",
+      "date": "Feb 2020 – Feb 2021",
+      "summary": "<p>Delivered reliable government, healthcare, and NGO platforms with complex migrations and search infrastructure.</p><ul><li><strong>wsscwater.com</strong> – Launched responsive Drupal platform serving 1M+ users with complex data migration.</li><li><strong>inee.org &amp; lmi.org</strong> – Configured multilingual Apache Solr search across 5 languages and refactored tightly coupled frontend architecture for performance and maintainability.</li></ul>",
+      "url": "https://taoti.com/"
+    },
+    {
+      "company": "Nimblersoft",
+      "position": "Co-Founder & Software Architect",
+      "location": "Quito, Ecuador",
+      "date": "Jan 2014 – Feb 2020",
+      "summary": "<p>Architected high-availability hosting, deployment workflows, and CMS platforms for US and LATAM enterprise clients.</p><ul><li>Delivered <code>usfq.edu.ec</code> on high-availability Drupal infrastructure and <code>help.blackboard.com</code> scalable migration across 10+ languages.</li><li>Built automated editorial and deployment pipelines reducing content production time by 25%.</li></ul>",
+      "url": ""
+    },
+    {
+      "company": "Devsu",
+      "position": "Drupal Lead Developer",
+      "location": "Quito, Ecuador",
+      "date": "Feb 2011 – Dec 2013",
+      "summary": "<p>Standardized Git workflows, PHP practices, and platform delivery across client sites (<code>cotopaxi.k12.ec</code>, <code>quicentro.com.ec</code>).</p>",
+      "url": ""
+    },
+    {
+      "company": "Oshyn Inc.",
+      "position": "Java/PHP Developer",
+      "location": "Quito, Ecuador",
+      "date": "May 2008 – Jul 2010",
+      "summary": "<p>Contributed Java and PHP engineering for US enterprise client web platforms (<code>eamobile.com</code>, <code>icon4x4.com</code>).</p>",
+      "url": ""
+    }
+  ],
+  "education": [
+    {
+      "institution": "Universidad San Francisco de Quito",
+      "studyType": "Master",
+      "area": "Artificial Intelligence",
+      "score": "4.00/4.00 GPA",
+      "date": "Jan 2026",
+      "url": "https://www.usfq.edu.ec"
+    },
+    {
+      "institution": "Universidad San Francisco de Quito",
+      "studyType": "B.S. / Engineering",
+      "area": "Systems Engineering and Mathematics",
+      "score": "3.91/4.00 GPA",
+      "date": "2008",
+      "url": "https://www.usfq.edu.ec"
+    }
+  ],
+  "certifications": [
+    { "name": "Certified Developer", "issuer": "Acquia", "date": "2015", "url": "" }
+  ],
+  "projects": [
+    {
+      "name": "agent-fabric",
+      "description": "Go/Shell CLI installing portable workflows across 6 harnesses with manifest-tracked ownership and cross-platform SHA-256 release verification.",
+      "date": "2025 – 2026",
+      "keywords": ["Go", "Shell", "Release Automation"],
+      "url": "https://github.com/ericmaster/agent-fabric"
+    },
+    {
+      "name": "PII Masking & Zero Trust Demo",
+      "description": "Dockerized FastAPI + Presidio/spaCy microservice with Cloudflare Workers Zero Trust interactive demo.",
+      "date": "2026",
+      "keywords": ["Docker", "Zero Trust", "Cloudflare Workers"],
+      "url": "https://pii-demo.ericmaster.ninja"
+    },
+    {
+      "name": "skills-manager",
+      "description": "TypeScript CLI maintaining SSOT configurations across machines via unified-diff patches and 3-way merges.",
+      "date": "2025 – 2026",
+      "keywords": ["TypeScript", "CLI", "Config Management"],
+      "url": "https://github.com/ericmaster/skills-manager"
+    },
+    {
+      "name": "artifacts-manager",
+      "description": "Self-hosted SvelteKit/Node review hub running behind Cloudflare Tunnel and Zero Trust Access.",
+      "date": "2025 – 2026",
+      "keywords": ["Self-Hosted", "Cloudflare Tunnel", "Node.js"],
+      "url": "https://github.com/ericmaster/artifacts-manager"
+    }
+  ],
+  "profiles": [
+    { "network": "GitHub", "username": "ericmaster", "url": "https://github.com/ericmaster", "icon": "github" },
+    { "network": "LinkedIn", "username": "eric-aguayo", "url": "https://www.linkedin.com/in/eric-aguayo/", "icon": "linkedin" },
+    { "network": "Drupal.org", "username": "ericmaster", "url": "https://www.drupal.org/u/ericmaster", "icon": "drupal" }
+  ],
+  "leadership": [
+    { "name": "FLISOL 2026", "description": "Speaker – OpenClaw AI Agents Workshop", "date": "Apr 2026", "location": "Quito, Ecuador", "url": "https://github.com/ericmaster/taller-openclaw" },
+    { "name": "Hackathon MediaHack II", "description": "Participant", "date": "Aug 2026", "location": "Quito, Ecuador", "url": "https://drive.google.com/file/d/1jrJ5N8ygvMcc_Rfi4fnztj8e-ykya1fB/view" },
+    { "name": "FLISOL 2025", "description": "Speaker", "date": "2025", "location": "Quito, Ecuador", "url": "" },
+    { "name": "DrupalCamp Costa Rica & Chile", "description": "Speaker", "date": "2015 – 2016", "location": "LATAM", "url": "" }
+  ],
+  "languages": [
+    { "name": "Spanish", "description": "Native", "level": 5 },
+    { "name": "English", "description": "Advanced (Full Professional)", "level": 5 },
+    { "name": "French", "description": "Basic", "level": 2 }
+  ]
+}

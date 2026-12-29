@@ -1,4 +1,6 @@
 ---
+import { safeUrl } from "../../lib/resumeSchema";
+
 interface LeadershipItem {
   name: string;
   url?: string;
@@ -9,33 +11,38 @@ interface LeadershipItem {
 
 interface Props {
   items: LeadershipItem[];
+  locale?: "en" | "es";
 }
 
-const { items } = Astro.props;
+const { items, locale = "en" } = Astro.props;
+const heading = locale === "es" ? "Liderazgo y Comunidad" : "Leadership & Community";
 ---
 {items && items.length > 0 && (
   <section class="resume-section" aria-labelledby="leadership-heading">
-    <h2 id="leadership-heading" class="section-title">Leadership & Community</h2>
+    <h2 id="leadership-heading" class="section-title">{heading}</h2>
     <div class="section-content">
       <ul class="leadership-list">
-        {items.map((item: any) => (
-          <li class="leadership-item">
-            <div class="item-header">
-              <div class="item-primary">
-                <span class="item-title">
-                  {item.url
-                    ? <a href={item.url} target="_blank" rel="noopener noreferrer">{item.name}</a>
-                    : item.name}
-                </span>
-                <span class="item-subtitle">
-                  {item.description}
-                  {item.location && ` · ${item.location}`}
-                </span>
+        {items.map((item: LeadershipItem) => {
+          const href = safeUrl(item.url);
+          return (
+            <li class="leadership-item">
+              <div class="item-header">
+                <div class="item-primary">
+                  <span class="item-title">
+                    {href
+                      ? <a href={href} target="_blank" rel="noopener noreferrer">{item.name}</a>
+                      : item.name}
+                  </span>
+                  <span class="item-subtitle">
+                    {item.description}
+                    {item.location && ` · ${item.location}`}
+                  </span>
+                </div>
+                {item.date && <time class="item-date">{item.date}</time>}
               </div>
-              {item.date && <time class="item-date">{item.date}</time>}
-            </div>
-          </li>
-        ))}
+            </li>
+          );
+        })}
       </ul>
     </div>
   </section>
